@@ -1,11 +1,16 @@
 import { testimonials } from "../../data/content";
 import Photo from "../ui/Photo";
 
+// One half must be wider than the screen
+const half = [...testimonials, ...testimonials, ...testimonials];
+// Two identical halves make the loop seamless
+const track = [...half, ...half];
+
 export default function Testimonials() {
   return (
     <section className="mt-20 overflow-hidden" aria-label="Testimonials">
-      <div className="flex w-max animate-slide hover:[animation-play-state:paused] motion-reduce:animate-none">
-        {[...testimonials, ...testimonials].map((t, i) => (
+      <div className="flex w-max animate-slide will-change-transform motion-reduce:animate-none">
+        {track.map((t, i) => (
           <figure
             key={i}
             aria-hidden={i >= testimonials.length}
