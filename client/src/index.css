@@ -1,0 +1,29 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-sans: "Figtree", sans-serif;
+  --color-paper: #f5f8f6;
+  --color-ink: #10302b;
+  --color-teal: #0f766e;
+  --color-sun: #f4b942;
+  --animate-slide: slide 30s linear infinite;
+  @keyframes slide {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-paper font-sans text-ink antialiased;
+}
+h1,
+h2,
+h3 {
+  @apply font-display tracking-tight;
+}
