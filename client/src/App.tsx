@@ -1,15 +1,58 @@
-import { Route, Routes } from "react-router-dom";
-import Layout from "./components/layout/Layout";
-import Home from "./pages/Home";
-import Services from "./pages/Services";
+import { Navigate, Outlet, Route, Routes } from "react-router-dom";
+import React from "react";
+import { useAppStore } from "./store/useAppStore";
+
+const Home = React.lazy(() => import("./pages/Home"));
+const Services = React.lazy(() => import("./pages/Services"));
+const About = React.lazy(() => import("./pages/About"));
+const NotFound = React.lazy(() => import("./pages/NotFound"));
+const DashboardPage = React.lazy(() =>
+  import("./pages/Dashboard").then((module) => ({
+    default: module.DashboardPage,
+  })),
+);
+const AssessmentsPage = React.lazy(() =>
+  import("./pages/Assessments").then((module) => ({
+    default: module.AssessmentsPage,
+  })),
+);
+const LoginPage = React.lazy(() =>
+  import("./pages/Auth").then((module) => ({ default: module.LoginPage })),
+);
+const RegisterPage = React.lazy(() =>
+  import("./pages/Auth").then((module) => ({ default: module.RegisterPage })),
+);
+const Layout = React.lazy(() => import("./components/layout/Layout"));
+
+function RequireAuth() {
+  const user = useAppStore((state) => state.user);
+  return user ? <Outlet /> : <Navigate to="/login" replace />;
+}
 
 export default function App() {
   return (
-    <Routes>
-      <Route element={<Layout />}>
-        <Route path="/" element={<Home />} />
-        <Route path="/services" element={<Services />} />
-      </Route>
-    </Routes>
+    <React.Suspense
+      fallback={
+        <div className="px-6 py-16 text-center text-ink/60">Loading page…</div>
+      }
+    >
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route path="*" element={<NotFound />} />
+          <Route element={<RequireAuth />}>
+            <Route path="/dashboard" element={<DashboardPage />} />
+            <Route
+              path="/dashboard/assessments"
+              element={<AssessmentsPage />}
+            />
+          </Route>
+        </Route>
+      </Routes>
+    </React.Suspense>
   );
 }

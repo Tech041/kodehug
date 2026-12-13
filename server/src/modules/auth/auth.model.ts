@@ -1,0 +1,19 @@
+import { model, Schema, Document } from "mongoose";
+import bcrypt from "bcryptjs";
+import { IUser } from "./auth.types";
+
+const userSchema = new Schema<IUser>({
+  username: { type: String, required: true },
+  email: { type: String, required: true, unique: true },
+  password: { type: String, required: true },
+  isApproved: { type: Boolean, default: false },
+  role: { type: String, enum: ["student", "admin"], default: "student" },
+  refreshToken: { type: String, default: null },
+});
+
+userSchema.pre("save", async function () {
+  if (!this.isModified("password")) return;
+  const salt = await bcrypt.genSalt(10);
+  this.password = await bcrypt.hash(this.password, salt);
+});
+export const User = model<IUser>("User", userSchema);

@@ -1,7 +1,7 @@
 import Hero from "../components/home/Hero";
 import Highlights from "../components/home/Highlights";
-import Testimonials from "../components/home/Testimonials";
-import Signup from "../components/home/Signup";
+import Testimonials from "../components/home/Projects";
+import Contact from "../components/home/Contact";
 
 export default function Home() {
   return (
@@ -9,7 +9,7 @@ export default function Home() {
       <Hero />
       <Highlights />
       <Testimonials />
-      <Signup />
+      <Contact />
     </>
   );
 }

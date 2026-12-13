@@ -2,22 +2,19 @@
 @import "tailwindcss";
 
 @theme {
+  /*  Custom breakpoints */
+  --breakpoint-xs: 320px;
+  --breakpoint-sm: 576px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 992px;
+  --breakpoint-xl: 1200px;
+
   --font-display: "Bricolage Grotesque", sans-serif;
   --font-sans: "Figtree", sans-serif;
   --color-paper: #f5f8f6;
   --color-ink: #10302b;
   --color-teal: #0f766e;
   --color-sun: #f4b942;
-  --animate-slide: slide 90s linear infinite;
-
-  @keyframes slide {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-50%);
-    }
-  }
 }
 html {
   scroll-behavior: smooth;
@@ -30,4 +27,7 @@ h1,
 h2,
 h3 {
   @apply font-display tracking-tight;
+}
+button {
+  cursor: pointer;
 }

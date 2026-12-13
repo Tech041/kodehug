@@ -1,12 +1,14 @@
-export const brand = "YourName Studio";
+export const brand = "Kodehug";
 
 export const skills = [
-  "REST APIs",
-  "React",
-  "TypeScript",
-  "Node.js",
+  "Design",
+  "Frontend Development",
+  "Backend Development",
   "Databases",
+  "DevOps",
   "Deployment",
+  "App maintenance",
+  "Tutoring",
 ];
 
 export const stats = [
@@ -19,22 +21,25 @@ export const services = [
   {
     title: "Website development",
     text: "Fast, responsive sites for businesses and personal brands.",
-    image: "",
+    image: "/images/websites.png",
   },
   {
-    title: "API and back end",
-    text: "Secure APIs that connect your app to its data.",
-    image: "",
+    title: "Talent acquisition",
+    text: "We acquire and manage top-tier developers for your team.",
+    image: "/images/talents.webp",
   },
   {
     title: "One-on-one tutoring",
     text: "Learn web development by building real projects.",
-    image: "",
+    image: "/images/students.webp",
   },
 ];
 
 export const reasons = [
-  { title: "Clear pricing", text: "You know the cost before any work starts." },
+  {
+    title: "Value for money",
+    text: "You get quality work worth every money you pay.",
+  },
   {
     title: "Flexible schedule",
     text: "Remote sessions at times that suit you.",
@@ -45,29 +50,38 @@ export const reasons = [
   },
 ];
 
-export const testimonials = [
+export const projects = [
   {
-    name: "Student One",
-    role: "Front-end learner",
-    quote: "I built my first portfolio in a month.",
-    image: "",
+    name: "Medlook",
+    description:
+      "Pharmay marketplace and multivendor platform for Nigeria pharmacies.",
+    link: "https://www.medlook.com.ng",
+    image: "/images/medlook.png",
   },
   {
-    name: "Client Two",
-    role: "Shop owner",
-    quote: "My site looks great on every phone.",
-    image: "",
+    name: "PSN-YPG Job Board",
+    description:
+      "A job board for connecting Nigeria pharmacists with opportunities.",
+    link: "https://ypg-job-portal.onrender.com/",
+    image: "/images/ypg.png",
   },
   {
-    name: "Student Three",
-    role: "Career switcher",
-    quote: "APIs finally make sense to me.",
-    image: "",
+    name: "Kodehug",
+    description:
+      "A learning platform for students to learn web development by building real projects.",
+    link: "",
+    image: "/images/kodehug.png",
   },
   {
-    name: "Client Four",
-    role: "Founder",
-    quote: "Delivered on time and easy to work with.",
-    image: "",
+    name: "Vicel",
+    description: "An ecommerce web application for selling drugs products.",
+    link: "https://vicel-pharmacy.onrender.com",
+    image: "/images/vicel.png",
+  },
+  {
+    name: "LuxLife",
+    description: "A web application for property listing and management.",
+    link: "https://www.luxlife.onrender.com",
+    image: "/images/luxlife.webp",
   },
 ];

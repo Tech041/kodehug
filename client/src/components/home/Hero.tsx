@@ -5,7 +5,7 @@ export default function Hero() {
     <section className="mx-auto max-w-6xl px-6 py-16 md:py-24">
       <div className="grid items-center gap-10 md:grid-cols-2">
         <h1 className="text-5xl font-bold leading-none md:text-7xl">
-          I build for the web, and teach you how.
+          We build for the web, and teach you how.
         </h1>
         <div>
           <ul className="flex flex-wrap gap-2">

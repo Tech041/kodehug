@@ -1,11 +1,11 @@
 import Highlights from "../components/home/Highlights";
-import Signup from "../components/home/Signup";
+import Contact from "../components/home/Contact";
 
 export default function Services() {
   return (
     <div className="pt-10">
       <Highlights />
-      <Signup />
+      <Contact />
     </div>
   );
 }
