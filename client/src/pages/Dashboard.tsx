@@ -12,7 +12,7 @@ import {
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { courses, videoLessons } from "../data/learningContent";
-import { useAppStore } from "../store/useAppStore";
+import { useAuthStore } from "../store/useAuthStore";
 import { getYouTubeVideoId } from "../utils/youtube";
 
 const courseColors: Record<string, string> = {
@@ -27,7 +27,7 @@ const courseColors: Record<string, string> = {
 };
 
 export function DashboardPage() {
-  const user = useAppStore((state) => state.user);
+  const username = useAuthStore((state) => state.username);
   const [activeLessonId, setActiveLessonId] = useState(videoLessons[0].id);
   const activeLesson =
     videoLessons.find((lesson) => lesson.id === activeLessonId) ??
@@ -54,7 +54,7 @@ export function DashboardPage() {
               Your learning space
             </p>
             <h1 className="mt-5 text-4xl font-bold sm:text-5xl">
-              Keep building, {user?.username}.
+              Keep building, {username}.
             </h1>
             <p className="mt-4 max-w-xl leading-7 text-white/65">
               Follow a full-stack path, practise the concepts, and keep your

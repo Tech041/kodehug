@@ -10,22 +10,14 @@ import {
   UserRound,
 } from "lucide-react";
 import { useState, type ReactNode } from "react";
+import { useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router-dom";
 import { z } from "zod";
 import { brand } from "../data/content";
-import { useAppStore } from "../store/useAppStore";
-
-const loginSchema = z.object({
-  email: z.string().email("Enter a valid email address."),
-  password: z.string().min(8, "Use at least 8 characters."),
-});
-
-const registerSchema = z.object({
-  username: z.string().trim().min(2, "Use at least 2 characters."),
-  email: z.string().email("Enter a valid email address."),
-  password: z.string().min(8, "Use at least 8 characters."),
-});
+import { loginSchema, registerSchema } from "../schema/auth.schema";
+import { useAuthStore } from "../store/useAuthStore";
+import { loginUser, registerUser } from "../service/auth.service";
 
 type LoginFields = z.infer<typeof loginSchema>;
 type RegisterFields = z.infer<typeof registerSchema>;
@@ -45,7 +37,10 @@ function AuthShell({
         <aside className="relative hidden min-h-[620px] flex-col overflow-hidden bg-ink p-12 text-white lg:flex">
           <div className="absolute -right-20 -top-20 size-80 rounded-full bg-teal/50 blur-3xl" />
           <div className="absolute -bottom-28 -left-20 size-80 rounded-full bg-sun/20 blur-3xl" />
-          <Link to="/" className="relative flex items-center gap-3 font-display text-xl font-bold">
+          <Link
+            to="/"
+            className="relative flex items-center gap-3 font-display text-xl font-bold"
+          >
             <span className="grid size-11 place-items-center rounded-2xl bg-white/10">
               <Code2 />
             </span>
@@ -89,7 +84,10 @@ function AuthShell({
 
         <div className="flex flex-col justify-center p-7 sm:p-10 lg:p-14">
           <div className="mb-8 lg:hidden">
-            <Link to="/" className="inline-flex items-center gap-2 font-display text-lg font-bold">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-2 font-display text-lg font-bold"
+            >
               <Code2 className="text-teal" />
               {brand}
             </Link>
@@ -101,9 +99,8 @@ function AuthShell({
           <p className="mt-3 leading-6 text-ink/60">{subtitle}</p>
           {children}
           <p className="mt-8 rounded-2xl bg-paper p-4 text-xs leading-5 text-ink/60">
-            Demo authentication only. This frontend does not verify accounts
-            with a server or store passwords; connect a secure backend before
-            using real accounts.
+            Your password is sent securely to the Kodehug API and is never
+            included in the returned account details.
           </p>
         </div>
       </div>
@@ -155,22 +152,25 @@ function PasswordField({
 
 export function LoginPage() {
   const navigate = useNavigate();
-  const setUser = useAppStore((state) => state.setUser);
+  const setAuth = useAuthStore((state) => state.setAuth);
+  const loginMutation = useMutation({
+    mutationFn: loginUser,
+    onSuccess: ({ user, token }) => {
+      setAuth({ ...user, token });
+      navigate("/dashboard", { replace: true });
+    },
+  });
   const {
     register,
     handleSubmit,
-    formState: { errors, isSubmitting },
+    formState: { errors },
   } = useForm<LoginFields>({
     resolver: zodResolver(loginSchema),
     defaultValues: { email: "", password: "" },
   });
 
   function onSubmit(values: LoginFields) {
-    setUser({
-      username: values.email.split("@")[0],
-      email: values.email,
-    });
-    navigate("/dashboard", { replace: true });
+    loginMutation.mutate(values);
   }
 
   return (
@@ -209,11 +209,17 @@ export function LoginPage() {
 
         <button
           type="submit"
-          disabled={isSubmitting}
+          disabled={loginMutation.isPending}
           className="flex w-full items-center justify-center gap-2 rounded-2xl bg-ink px-5 py-3.5 font-semibold text-white transition hover:bg-teal disabled:opacity-60"
         >
-          Sign in <ArrowRight size={17} />
+          {loginMutation.isPending ? "Signing in..." : "Sign in"}{" "}
+          <ArrowRight size={17} />
         </button>
+        {loginMutation.isError && (
+          <p role="alert" className="text-sm text-red-700">
+            {loginMutation.error.message}
+          </p>
+        )}
       </form>
 
       <p className="mt-6 text-center text-sm text-ink/60">
@@ -231,19 +237,25 @@ export function LoginPage() {
 
 export function RegisterPage() {
   const navigate = useNavigate();
-  const setUser = useAppStore((state) => state.setUser);
+  const setAuth = useAuthStore((state) => state.setAuth);
+  const registerMutation = useMutation({
+    mutationFn: registerUser,
+    onSuccess: ({ user, token }) => {
+      setAuth({ ...user, token });
+      navigate("/dashboard", { replace: true });
+    },
+  });
   const {
     register,
     handleSubmit,
-    formState: { errors, isSubmitting },
+    formState: { errors },
   } = useForm<RegisterFields>({
     resolver: zodResolver(registerSchema),
     defaultValues: { username: "", email: "", password: "" },
   });
 
   function onSubmit(values: RegisterFields) {
-    setUser({ username: values.username, email: values.email });
-    navigate("/dashboard", { replace: true });
+    registerMutation.mutate(values);
   }
 
   return (
@@ -253,7 +265,10 @@ export function RegisterPage() {
     >
       <form onSubmit={handleSubmit(onSubmit)} className="mt-8 space-y-5">
         <div>
-          <label htmlFor="username" className="mb-2 block text-sm font-semibold">
+          <label
+            htmlFor="username"
+            className="mb-2 block text-sm font-semibold"
+          >
             Username
           </label>
           <div className="relative">
@@ -303,18 +318,21 @@ export function RegisterPage() {
           )}
         </div>
 
-        <PasswordField
-          register={register}
-          error={errors.password?.message}
-        />
+        <PasswordField register={register} error={errors.password?.message} />
 
         <button
           type="submit"
-          disabled={isSubmitting}
+          disabled={registerMutation.isPending}
           className="flex w-full items-center justify-center gap-2 rounded-2xl bg-ink px-5 py-3.5 font-semibold text-white transition hover:bg-teal disabled:opacity-60"
         >
-          Create account <ArrowRight size={17} />
+          {registerMutation.isPending ? "Creating account..." : "Create account"}{" "}
+          <ArrowRight size={17} />
         </button>
+        {registerMutation.isError && (
+          <p role="alert" className="text-sm text-red-700">
+            {registerMutation.error.message}
+          </p>
+        )}
       </form>
 
       <p className="mt-6 text-center text-sm text-ink/60">

@@ -1,11 +1,11 @@
 import { Request, Response, NextFunction } from "express";
 import jwt, { TokenExpiredError } from "jsonwebtoken";
-import { Types } from "mongoose";
 import ErrorHandler from "../../common/errorHandler";
+import config from "../../../config/default";
 interface DecodedToken {
   id: string;
   isApproved: boolean;
-  role: "user" | "admin";
+  role: "student" | "admin";
 }
 
 export function authMiddleware(roles: string[] = []) {
@@ -23,7 +23,7 @@ export function authMiddleware(roles: string[] = []) {
     try {
       const decoded = jwt.verify(
         token,
-        process.env.JWT_SECRET as string,
+        config.jwtSecret,
       ) as DecodedToken;
 
       //  Role enforcement

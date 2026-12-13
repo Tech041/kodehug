@@ -1,6 +1,6 @@
 import { Navigate, Outlet, Route, Routes } from "react-router-dom";
 import React from "react";
-import { useAppStore } from "./store/useAppStore";
+import { useAuthStore } from "./store/useAuthStore";
 
 const Home = React.lazy(() => import("./pages/Home"));
 const Services = React.lazy(() => import("./pages/Services"));
@@ -25,8 +25,8 @@ const RegisterPage = React.lazy(() =>
 const Layout = React.lazy(() => import("./components/layout/Layout"));
 
 function RequireAuth() {
-  const user = useAppStore((state) => state.user);
-  return user ? <Outlet /> : <Navigate to="/login" replace />;
+  const token = useAuthStore((state) => state.token);
+  return token ? <Outlet /> : <Navigate to="/login" replace />;
 }
 
 export default function App() {

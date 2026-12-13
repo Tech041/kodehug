@@ -2,9 +2,11 @@ import { Link } from "react-router-dom";
 import { brand } from "../../data/content";
 import { Menu, X } from "lucide-react";
 import { useAppStore } from "../../store/useAppStore";
+import { useAuthStore } from "../../store/useAuthStore";
 
 export default function Navbar() {
-  const { menuOpen, toggleMenu, closeMenu, user, logout } = useAppStore();
+  const { menuOpen, toggleMenu, closeMenu } = useAppStore();
+  const { username, token, clearAuth } = useAuthStore();
   return (
     <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-5">
       <Link
@@ -33,16 +35,16 @@ export default function Navbar() {
         <Link to="/dashboard" onClick={closeMenu}>
           Dashboard
         </Link>
-        {user ? (
+        {token ? (
           <button
             type="button"
             onClick={() => {
-              logout();
+              clearAuth();
               closeMenu();
             }}
             className="text-left"
           >
-            Log out
+            Log out {username ? `(${username})` : ""}
           </button>
         ) : (
           <Link to="/login" onClick={closeMenu}>
