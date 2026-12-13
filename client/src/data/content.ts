@@ -12,8 +12,8 @@ export const skills = [
 ];
 
 export const stats = [
-  { value: "40+", label: "projects delivered" },
-  { value: "120", label: "students tutored" },
+  { value: "80+", label: "projects delivered" },
+  { value: "50", label: "students tutored" },
   { value: "4.9", label: "average rating" },
 ];
 
@@ -61,7 +61,7 @@ export const projects = [
   {
     name: "PSN-YPG Job Board",
     description:
-      "A job board for connecting Nigeria pharmacists with opportunities.",
+      "A job board for connecting Nigerian pharmacists with opportunities.",
     link: "https://ypg-job-portal.onrender.com/",
     image: "/images/ypg.png",
   },

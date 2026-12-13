@@ -89,7 +89,7 @@ export function DashboardPage() {
           },
           {
             label: "Assessment time",
-            value: "30 min",
+            value: "60 min",
             icon: Clock3,
             detail: "A focused timed session",
           },
