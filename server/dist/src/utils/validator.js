@@ -4,13 +4,13 @@ exports.registerSchema = exports.loginSchema = void 0;
 exports.validateBody = validateBody;
 const zod_1 = require("zod");
 exports.loginSchema = zod_1.z.object({
-    email: zod_1.z.email().trim().toLowerCase(),
-    password: zod_1.z.string().min(8).max(72),
+    email: zod_1.z.email().trim().min(2),
+    password: zod_1.z.string().min(8),
 });
 exports.registerSchema = zod_1.z.object({
-    username: zod_1.z.string().trim().min(2).max(40),
-    email: zod_1.z.email().trim().toLowerCase(),
-    password: zod_1.z.string().min(8).max(72),
+    username: zod_1.z.string().trim().min(2),
+    email: zod_1.z.email().trim().min(2),
+    password: zod_1.z.string().min(8),
 });
 function validateBody(schema) {
     return (req, res, next) => {
