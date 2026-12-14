@@ -10,24 +10,25 @@ exports.logoutUserService = logoutUserService;
 exports.getAuthenticatedUserService = getAuthenticatedUserService;
 exports.listUsersService = listUsersService;
 exports.updateUserApprovalService = updateUserApprovalService;
-const node_crypto_1 = require("node:crypto");
 const bcryptjs_1 = __importDefault(require("bcryptjs"));
 const jsonwebtoken_1 = __importDefault(require("jsonwebtoken"));
 const default_1 = __importDefault(require("../../../config/default"));
 const errorHandler_1 = __importDefault(require("../../common/errorHandler"));
 const auth_repository_1 = require("./auth.repository");
 const REFRESH_TOKEN_USE = "refresh";
-function matchesRefreshToken(token, storedValue) {
-    if (storedValue === token)
-        return true;
-    const tokenHash = Buffer.from((0, auth_repository_1.hashRefreshToken)(token), "hex");
-    const expectedHash = Buffer.from(storedValue, "hex");
-    return (tokenHash.length === expectedHash.length &&
-        (0, node_crypto_1.timingSafeEqual)(tokenHash, expectedHash));
-}
 async function createAuthResult(user) {
-    const token = jsonwebtoken_1.default.sign({ id: user.id, role: user.role, isApproved: user.isApproved }, default_1.default.jwtSecret, { expiresIn: "10m" });
-    const refreshToken = jsonwebtoken_1.default.sign({ id: user.id, tokenUse: REFRESH_TOKEN_USE }, default_1.default.jwtSecret, { expiresIn: "24h" });
+    const token = jsonwebtoken_1.default.sign({
+        id: user.id,
+        role: user.role,
+        isApproved: user.isApproved,
+        tokenUse: "access",
+    }, default_1.default.jwtSecret, { expiresIn: "10m" });
+    const refreshToken = jsonwebtoken_1.default.sign({
+        id: user.id,
+        role: user.role,
+        isApproved: user.isApproved,
+        tokenUse: REFRESH_TOKEN_USE,
+    }, default_1.default.jwtSecret, { expiresIn: "24h" });
     const result = await (0, auth_repository_1.saveRefreshToken)(user.id, refreshToken);
     if (result.matchedCount !== 1) {
         throw new errorHandler_1.default(401, "Session is no longer valid.");
@@ -89,13 +90,16 @@ async function refreshAuthService(refreshToken) {
     catch {
         throw new errorHandler_1.default(401, "Refresh token is invalid or expired.");
     }
-    if (!claims.id || claims.tokenUse !== REFRESH_TOKEN_USE) {
+    if (!claims.id ||
+        (claims.role !== "student" && claims.role !== "admin") ||
+        typeof claims.isApproved !== "boolean" ||
+        claims.tokenUse !== REFRESH_TOKEN_USE) {
         throw new errorHandler_1.default(401, "Refresh token is invalid or expired.");
     }
     const user = await (0, auth_repository_1.findUserForRefresh)(claims.id);
     if (!user ||
         !user.refreshToken ||
-        !matchesRefreshToken(refreshToken, user.refreshToken)) {
+        !(await bcryptjs_1.default.compare(refreshToken, user.refreshToken))) {
         throw new errorHandler_1.default(401, "Refresh token is invalid or expired.");
     }
     return createAuthResult({
@@ -107,8 +111,26 @@ async function refreshAuthService(refreshToken) {
     });
 }
 async function logoutUserService(refreshToken) {
-    if (refreshToken) {
-        await (0, auth_repository_1.clearRefreshToken)(refreshToken);
+    if (!refreshToken)
+        return;
+    let claims;
+    try {
+        const decoded = jsonwebtoken_1.default.verify(refreshToken, default_1.default.jwtSecret, {
+            ignoreExpiration: true,
+        });
+        if (typeof decoded === "string")
+            return;
+        claims = decoded;
+    }
+    catch {
+        return;
+    }
+    if (!claims.id || claims.tokenUse !== REFRESH_TOKEN_USE)
+        return;
+    const user = await (0, auth_repository_1.findUserForRefresh)(claims.id);
+    if (user?.refreshToken &&
+        (await bcryptjs_1.default.compare(refreshToken, user.refreshToken))) {
+        await (0, auth_repository_1.clearRefreshToken)(user._id.toString());
     }
 }
 async function getAuthenticatedUserService(userId) {

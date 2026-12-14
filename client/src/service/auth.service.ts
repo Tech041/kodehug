@@ -1,5 +1,6 @@
 import apiRequest from "../utils/apiRequest";
-
+import type { AuthUser } from "../types/auth";
+export type { RefreshAuthResponse } from "../types/auth";
 export type AuthCredentials = {
   email: string;
   password: string;
@@ -12,13 +13,7 @@ export type RegisterCredentials = AuthCredentials & {
 export type AuthResponse = {
   success: true;
   message: string;
-  user: {
-    id: string;
-    username: string;
-    email: string;
-    role: "student" | "admin";
-    isApproved: boolean;
-  };
+  user: AuthUser;
   token: string;
   refreshToken: string;
 };
@@ -26,13 +21,6 @@ export type AuthResponse = {
 export type VerifyAuthResponse = {
   success: true;
   user: AuthResponse["user"];
-};
-
-export type RefreshAuthResponse = {
-  success: true;
-  user: AuthResponse["user"];
-  token: string;
-  refreshToken: string;
 };
 
 export type AdminUser = AuthResponse["user"];
@@ -69,8 +57,9 @@ export async function updateUserApproval(
   return data;
 }
 
-export async function logoutUser(): Promise<void> {
-  await apiRequest.post("/auth/logout");
+export async function logoutUser() {
+  const res = await apiRequest.post("/auth/logout");
+  return res.data;
 }
 
 export async function registerUser(

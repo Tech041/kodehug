@@ -1,24 +1,45 @@
 import axios, { type InternalAxiosRequestConfig } from "axios";
 import { toast } from "sonner";
 import { useAuthStore } from "../store/useAuthStore";
+import type { RefreshAuthResponse } from "../types/auth";
 
 const apiRequest = axios.create({
   baseURL:
     import.meta.env.VITE_BACKEND_URL,
 });
 
+const refreshRequest = axios.create({
+  baseURL: import.meta.env.VITE_BACKEND_URL,
+});
+
+export async function refreshAuthSession(refreshToken: string) {
+  const { data } = await refreshRequest.post<RefreshAuthResponse>(
+    "/auth/refresh",
+    undefined,
+    {
+      headers: {
+        Authorization: `Bearer ${refreshToken}`,
+        "X-Refresh-Token": refreshToken,
+      },
+    },
+  );
+  return data;
+}
+
 // Add interceptor for requests
 apiRequest.interceptors.request.use(
   (config) => {
     const token = useAuthStore.getState().token;
     const refreshToken = useAuthStore.getState().refreshToken;
-    if (token) {
+    const isRefreshOrLogout =
+      config.url?.endsWith("/auth/refresh") ||
+      config.url?.endsWith("/auth/logout");
+    if (token && !isRefreshOrLogout) {
       config.headers.Authorization = `Bearer ${token}`;
     }
     if (
       refreshToken &&
-      (config.url?.endsWith("/auth/refresh") ||
-        config.url?.endsWith("/auth/logout"))
+      isRefreshOrLogout
     ) {
       config.headers["X-Refresh-Token"] = refreshToken;
     }
@@ -50,19 +71,12 @@ apiRequest.interceptors.response.use(
           request._retry = true;
           try {
             if (!refreshPromise) {
-              refreshPromise = apiRequest
-                .post<{
-                  token: string;
-                  user: {
-                    id: string;
-                    username: string;
-                    email: string;
-                    role: "student" | "admin";
-                    isApproved: boolean;
-                  };
-                  refreshToken: string;
-                }>("/auth/refresh")
-                .then(({ data: refreshed }) => {
+              const refreshToken = useAuthStore.getState().refreshToken;
+              if (!refreshToken) {
+                throw new Error("Refresh token is not available.");
+              }
+              refreshPromise = refreshAuthSession(refreshToken)
+                .then((refreshed) => {
                   useAuthStore.getState().setAuth({
                     ...refreshed.user,
                     token: refreshed.token,

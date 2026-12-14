@@ -1,6 +1,8 @@
 "use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.hashRefreshToken = hashRefreshToken;
 exports.findUserByEmail = findUserByEmail;
 exports.findUserById = findUserById;
 exports.findUserWithPassword = findUserWithPassword;
@@ -10,11 +12,8 @@ exports.saveRefreshToken = saveRefreshToken;
 exports.clearRefreshToken = clearRefreshToken;
 exports.updateUserApproval = updateUserApproval;
 exports.createUser = createUser;
-const node_crypto_1 = require("node:crypto");
+const bcryptjs_1 = __importDefault(require("bcryptjs"));
 const auth_model_1 = require("./auth.model");
-function hashRefreshToken(token) {
-    return (0, node_crypto_1.createHash)("sha256").update(token).digest("hex");
-}
 function findUserByEmail(email) {
     return auth_model_1.User.findOne({ email }).select("_id").lean();
 }
@@ -38,15 +37,11 @@ function listUsers() {
         .lean();
 }
 async function saveRefreshToken(userId, token) {
-    return auth_model_1.User.updateOne({ _id: userId }, { $set: { refreshToken: hashRefreshToken(token) } });
+    const tokenHash = await bcryptjs_1.default.hash(token, 10);
+    return auth_model_1.User.updateOne({ _id: userId }, { $set: { refreshToken: tokenHash } });
 }
-async function clearRefreshToken(token) {
-    return auth_model_1.User.updateOne({
-        $or: [
-            { refreshToken: hashRefreshToken(token) },
-            { refreshToken: token },
-        ],
-    }, { $set: { refreshToken: null } });
+async function clearRefreshToken(userId) {
+    return auth_model_1.User.updateOne({ _id: userId }, { $set: { refreshToken: null } });
 }
 async function updateUserApproval(id, isApproved) {
     return auth_model_1.User.findByIdAndUpdate(id, { $set: { isApproved } }, { new: true, runValidators: true })

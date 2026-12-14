@@ -4,11 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import { useAuthStore } from "./store/useAuthStore";
-import {
-  type RefreshAuthResponse,
-  verifyAuthToken,
-} from "./service/auth.service";
-import apiRequest from "./utils/apiRequest";
+import { verifyAuthToken } from "./service/auth.service";
+import { refreshAuthSession } from "./utils/apiRequest";
 
 const Home = React.lazy(() => import("./pages/Home"));
 const Services = React.lazy(() => import("./pages/Services"));
@@ -219,9 +216,8 @@ export default function App() {
     }
 
     if (!restorePromise.current) {
-      restorePromise.current = apiRequest
-        .post<RefreshAuthResponse>("/auth/refresh")
-        .then(({ data }) =>
+      restorePromise.current = refreshAuthSession(refreshToken)
+        .then((data) =>
           setAuth({
             ...data.user,
             token: data.token,

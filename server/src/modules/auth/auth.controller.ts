@@ -88,7 +88,9 @@ export const refreshAuthController = async (
   next: NextFunction,
 ) => {
   try {
-    const refreshToken = req.get("X-Refresh-Token");
+    const refreshToken =
+      req.get("X-Refresh-Token") ??
+      req.get("Authorization")?.replace(/^Bearer\s+/i, "");
     if (!refreshToken) {
       return next(new ErrorHandler(401, "Refresh token is missing."));
     }

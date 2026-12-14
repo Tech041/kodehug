@@ -56,7 +56,9 @@ function authMiddleware(roles = []) {
             const verified = jsonwebtoken_1.default.verify(token, default_1.default.jwtSecret);
             if (typeof verified === "string" ||
                 typeof verified.id !== "string" ||
-                (verified.role !== "student" && verified.role !== "admin")) {
+                (verified.role !== "student" && verified.role !== "admin") ||
+                typeof verified.isApproved !== "boolean" ||
+                verified.tokenUse !== "access") {
                 return next(new errorHandler_1.default(401, "Invalid JWT Token"));
             }
             decoded = verified;

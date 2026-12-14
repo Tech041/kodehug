@@ -1,10 +1,6 @@
-import { createHash } from "node:crypto";
+import bcrypt from "bcryptjs";
 import { User } from "./auth.model";
 import type { RegisterUserInput } from "./auth.types";
-
-export function hashRefreshToken(token: string) {
-  return createHash("sha256").update(token).digest("hex");
-}
 
 export function findUserByEmail(email: string) {
   return User.findOne({ email }).select("_id").lean();
@@ -34,20 +30,16 @@ export function listUsers() {
 }
 
 export async function saveRefreshToken(userId: string, token: string) {
+  const tokenHash = await bcrypt.hash(token, 10);
   return User.updateOne(
     { _id: userId },
-    { $set: { refreshToken: hashRefreshToken(token) } },
+    { $set: { refreshToken: tokenHash } },
   );
 }
 
-export async function clearRefreshToken(token: string) {
+export async function clearRefreshToken(userId: string) {
   return User.updateOne(
-    {
-      $or: [
-        { refreshToken: hashRefreshToken(token) },
-        { refreshToken: token },
-      ],
-    },
+    { _id: userId },
     { $set: { refreshToken: null } },
   );
 }

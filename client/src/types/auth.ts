@@ -1,3 +1,18 @@
+export interface AuthUser {
+  id: string;
+  username: string;
+  email: string;
+  role: "student" | "admin";
+  isApproved: boolean;
+}
+
+export interface RefreshAuthResponse {
+  success: true;
+  user: AuthUser;
+  token: string;
+  refreshToken: string;
+}
+
 export interface AuthState {
   id: string | null;
   username: string | null;
@@ -7,21 +22,15 @@ export interface AuthState {
   role: "student" | "admin" | null;
   isApproved: boolean;
   setAuth: (user: {
-    id: string;
-    username: string;
-    email: string;
+    id: AuthUser["id"];
+    username: AuthUser["username"];
+    email: AuthUser["email"];
     token: string;
     refreshToken: string;
-    role: "student" | "admin";
-    isApproved: boolean;
+    role: AuthUser["role"];
+    isApproved: AuthUser["isApproved"];
   }) => void;
-  setProfile: (user: {
-    id: string;
-    username: string;
-    email: string;
-    role: "student" | "admin";
-    isApproved: boolean;
-  }) => void;
+  setProfile: (user: AuthUser) => void;
   clearAuth: () => void;
   setLastPath: (path: string) => void;
 }

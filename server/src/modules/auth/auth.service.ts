@@ -1,4 +1,3 @@
-import { timingSafeEqual } from "node:crypto";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import config from "../../../config/default";
@@ -15,7 +14,6 @@ import {
   findUserById,
   findUserForRefresh,
   findUserWithPassword,
-  hashRefreshToken,
   listUsers,
   saveRefreshToken,
   updateUserApproval,
@@ -23,14 +21,11 @@ import {
 
 const REFRESH_TOKEN_USE = "refresh";
 
-function matchesRefreshToken(token: string, storedValue: string) {
-  if (storedValue === token) return true;
-  const tokenHash = Buffer.from(hashRefreshToken(token), "hex");
-  const expectedHash = Buffer.from(storedValue, "hex");
-  return (
-    tokenHash.length === expectedHash.length &&
-    timingSafeEqual(tokenHash, expectedHash)
-  );
+interface RefreshTokenClaims {
+  id: string;
+  role: "student" | "admin";
+  isApproved: boolean;
+  tokenUse: typeof REFRESH_TOKEN_USE;
 }
 
 async function createAuthResult(user: {
@@ -41,12 +36,22 @@ async function createAuthResult(user: {
   isApproved: boolean;
 }): Promise<AuthResult> {
   const token = jwt.sign(
-    { id: user.id, role: user.role, isApproved: user.isApproved },
+    {
+      id: user.id,
+      role: user.role,
+      isApproved: user.isApproved,
+      tokenUse: "access",
+    },
     config.jwtSecret,
-    { expiresIn: "10m" },
+    { expiresIn: "1h" },
   );
   const refreshToken = jwt.sign(
-    { id: user.id, tokenUse: REFRESH_TOKEN_USE },
+    {
+      id: user.id,
+      role: user.role,
+      isApproved: user.isApproved,
+      tokenUse: REFRESH_TOKEN_USE,
+    },
     config.jwtSecret,
     { expiresIn: "24h" },
   );
@@ -115,14 +120,19 @@ export async function loginUserService(
 }
 
 export async function refreshAuthService(refreshToken: string) {
-  let claims: { id: string; tokenUse: string };
+  let claims: RefreshTokenClaims;
   try {
     claims = jwt.verify(refreshToken, config.jwtSecret) as typeof claims;
   } catch {
     throw new ErrorHandler(401, "Refresh token is invalid or expired.");
   }
 
-  if (!claims.id || claims.tokenUse !== REFRESH_TOKEN_USE) {
+  if (
+    !claims.id ||
+    (claims.role !== "student" && claims.role !== "admin") ||
+    typeof claims.isApproved !== "boolean" ||
+    claims.tokenUse !== REFRESH_TOKEN_USE
+  ) {
     throw new ErrorHandler(401, "Refresh token is invalid or expired.");
   }
 
@@ -130,7 +140,7 @@ export async function refreshAuthService(refreshToken: string) {
   if (
     !user ||
     !user.refreshToken ||
-    !matchesRefreshToken(refreshToken, user.refreshToken)
+    !(await bcrypt.compare(refreshToken, user.refreshToken))
   ) {
     throw new ErrorHandler(401, "Refresh token is invalid or expired.");
   }
@@ -145,8 +155,26 @@ export async function refreshAuthService(refreshToken: string) {
 }
 
 export async function logoutUserService(refreshToken?: string) {
-  if (refreshToken) {
-    await clearRefreshToken(refreshToken);
+  if (!refreshToken) return;
+
+  let claims: { id?: string; tokenUse?: string };
+  try {
+    const decoded = jwt.verify(refreshToken, config.jwtSecret, {
+      ignoreExpiration: true,
+    });
+    if (typeof decoded === "string") return;
+    claims = decoded as typeof claims;
+  } catch {
+    return;
+  }
+
+  if (!claims.id || claims.tokenUse !== REFRESH_TOKEN_USE) return;
+  const user = await findUserForRefresh(claims.id);
+  if (
+    user?.refreshToken &&
+    (await bcrypt.compare(refreshToken, user.refreshToken))
+  ) {
+    await clearRefreshToken(user._id.toString());
   }
 }
 

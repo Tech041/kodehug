@@ -8,6 +8,7 @@ interface DecodedToken {
   id: string;
   isApproved: boolean;
   role: "student" | "admin";
+  tokenUse: "access";
 }
 
 export function authMiddleware(roles: string[] = []) {
@@ -28,7 +29,9 @@ export function authMiddleware(roles: string[] = []) {
       if (
         typeof verified === "string" ||
         typeof verified.id !== "string" ||
-        (verified.role !== "student" && verified.role !== "admin")
+        (verified.role !== "student" && verified.role !== "admin") ||
+        typeof verified.isApproved !== "boolean" ||
+        verified.tokenUse !== "access"
       ) {
         return next(new ErrorHandler(401, "Invalid JWT Token"));
       }

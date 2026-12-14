@@ -4,6 +4,7 @@ import { Menu, X } from "lucide-react";
 import { useAppStore } from "../../store/useAppStore";
 import { useAuthStore } from "../../store/useAuthStore";
 import { logoutUser } from "../../service/auth.service";
+import { toast } from "sonner";
 
 export default function Navbar() {
   const { menuOpen, toggleMenu, closeMenu } = useAppStore();
@@ -42,7 +43,7 @@ export default function Navbar() {
             type="button"
             onClick={() => {
               void logoutUser()
-                .catch(() => undefined)
+                .catch((data) => toast.success(data?.message))
                 .finally(clearAuth);
               closeMenu();
             }}
