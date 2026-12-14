@@ -21,6 +21,16 @@ export type AuthResponse = {
   token: string;
 };
 
+export type VerifyAuthResponse = {
+  success: true;
+  user: AuthResponse["user"];
+};
+
+export async function verifyAuthToken(): Promise<VerifyAuthResponse> {
+  const { data } = await apiRequest.get<VerifyAuthResponse>("/auth/me");
+  return data;
+}
+
 export async function registerUser(
   credentials: RegisterCredentials,
 ): Promise<AuthResponse> {

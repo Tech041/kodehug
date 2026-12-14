@@ -2,14 +2,14 @@ import { z } from "zod";
 import type { NextFunction, Request, Response } from "express";
 
 export const loginSchema = z.object({
-  email: z.email().trim().toLowerCase(),
-  password: z.string().min(8).max(72),
+  email: z.email().trim().min(2),
+  password: z.string().min(8),
 });
 
 export const registerSchema = z.object({
-  username: z.string().trim().min(2).max(40),
-  email: z.email().trim().toLowerCase(),
-  password: z.string().min(8).max(72),
+  username: z.string().trim().min(2),
+  email: z.email().trim().min(2),
+  password: z.string().min(8),
 });
 
 export function validateBody(schema: z.ZodType) {

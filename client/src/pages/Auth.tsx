@@ -14,6 +14,7 @@ import { useMutation } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router-dom";
 import { z } from "zod";
+import { toast } from "sonner";
 import { brand } from "../data/content";
 import { loginSchema, registerSchema } from "../schema/auth.schema";
 import { useAuthStore } from "../store/useAuthStore";
@@ -155,8 +156,9 @@ export function LoginPage() {
   const setAuth = useAuthStore((state) => state.setAuth);
   const loginMutation = useMutation({
     mutationFn: loginUser,
-    onSuccess: ({ user, token }) => {
+    onSuccess: ({ user, token, message }) => {
       setAuth({ ...user, token });
+      toast.success(message);
       navigate("/dashboard", { replace: true });
     },
   });
@@ -166,6 +168,7 @@ export function LoginPage() {
     formState: { errors },
   } = useForm<LoginFields>({
     resolver: zodResolver(loginSchema),
+    mode: "onChange",
     defaultValues: { email: "", password: "" },
   });
 
@@ -215,11 +218,6 @@ export function LoginPage() {
           {loginMutation.isPending ? "Signing in..." : "Sign in"}{" "}
           <ArrowRight size={17} />
         </button>
-        {loginMutation.isError && (
-          <p role="alert" className="text-sm text-red-700">
-            {loginMutation.error.message}
-          </p>
-        )}
       </form>
 
       <p className="mt-6 text-center text-sm text-ink/60">
@@ -240,8 +238,9 @@ export function RegisterPage() {
   const setAuth = useAuthStore((state) => state.setAuth);
   const registerMutation = useMutation({
     mutationFn: registerUser,
-    onSuccess: ({ user, token }) => {
+    onSuccess: ({ user, token, message }) => {
       setAuth({ ...user, token });
+      toast.success(message);
       navigate("/dashboard", { replace: true });
     },
   });
@@ -251,6 +250,7 @@ export function RegisterPage() {
     formState: { errors },
   } = useForm<RegisterFields>({
     resolver: zodResolver(registerSchema),
+    mode: "onChange",
     defaultValues: { username: "", email: "", password: "" },
   });
 
@@ -325,14 +325,11 @@ export function RegisterPage() {
           disabled={registerMutation.isPending}
           className="flex w-full items-center justify-center gap-2 rounded-2xl bg-ink px-5 py-3.5 font-semibold text-white transition hover:bg-teal disabled:opacity-60"
         >
-          {registerMutation.isPending ? "Creating account..." : "Create account"}{" "}
+          {registerMutation.isPending
+            ? "Creating account..."
+            : "Create account"}{" "}
           <ArrowRight size={17} />
         </button>
-        {registerMutation.isError && (
-          <p role="alert" className="text-sm text-red-700">
-            {registerMutation.error.message}
-          </p>
-        )}
       </form>
 
       <p className="mt-6 text-center text-sm text-ink/60">

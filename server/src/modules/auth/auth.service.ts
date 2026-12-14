@@ -10,6 +10,7 @@ import type {
 import {
   createUser,
   findUserByEmail,
+  findUserById,
   findUserWithPassword,
 } from "./auth.repository";
 
@@ -69,4 +70,18 @@ export async function loginUserService(
   }
 
   return createAuthResult(user);
+}
+
+export async function getAuthenticatedUserService(userId: string) {
+  const user = await findUserById(userId);
+  if (!user) {
+    throw new ErrorHandler(401, "Session is no longer valid.");
+  }
+
+  return {
+    id: user._id.toString(),
+    username: user.username,
+    email: user.email,
+    role: user.role,
+  };
 }
