@@ -16,6 +16,8 @@ export type AuthResult = {
     username: string;
     email: string;
     role: IUser["role"];
+    isApproved: boolean;
   };
   token: string;
+  refreshToken: string;
 };

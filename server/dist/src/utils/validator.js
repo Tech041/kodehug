@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.registerSchema = exports.loginSchema = void 0;
+exports.approvalSchema = exports.registerSchema = exports.loginSchema = void 0;
 exports.validateBody = validateBody;
 const zod_1 = require("zod");
 exports.loginSchema = zod_1.z.object({
@@ -11,6 +11,9 @@ exports.registerSchema = zod_1.z.object({
     username: zod_1.z.string().trim().min(2),
     email: zod_1.z.email().trim().min(2),
     password: zod_1.z.string().min(8),
+});
+exports.approvalSchema = zod_1.z.object({
+    isApproved: zod_1.z.boolean(),
 });
 function validateBody(schema) {
     return (req, res, next) => {

@@ -1,3 +1,4 @@
+import { timingSafeEqual } from "node:crypto";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import config from "../../../config/default";
@@ -8,24 +9,51 @@ import type {
   RegisterUserInput,
 } from "./auth.types";
 import {
+  clearRefreshToken,
   createUser,
   findUserByEmail,
   findUserById,
+  findUserForRefresh,
   findUserWithPassword,
+  hashRefreshToken,
+  listUsers,
+  saveRefreshToken,
+  updateUserApproval,
 } from "./auth.repository";
 
-function createAuthResult(user: {
+const REFRESH_TOKEN_USE = "refresh";
+
+function matchesRefreshToken(token: string, storedValue: string) {
+  if (storedValue === token) return true;
+  const tokenHash = Buffer.from(hashRefreshToken(token), "hex");
+  const expectedHash = Buffer.from(storedValue, "hex");
+  return (
+    tokenHash.length === expectedHash.length &&
+    timingSafeEqual(tokenHash, expectedHash)
+  );
+}
+
+async function createAuthResult(user: {
   id: string;
   username: string;
   email: string;
   role: "student" | "admin";
   isApproved: boolean;
-}): AuthResult {
+}): Promise<AuthResult> {
   const token = jwt.sign(
     { id: user.id, role: user.role, isApproved: user.isApproved },
     config.jwtSecret,
-    { expiresIn: "1h" },
+    { expiresIn: "10m" },
   );
+  const refreshToken = jwt.sign(
+    { id: user.id, tokenUse: REFRESH_TOKEN_USE },
+    config.jwtSecret,
+    { expiresIn: "24h" },
+  );
+  const result = await saveRefreshToken(user.id, refreshToken);
+  if (result.matchedCount !== 1) {
+    throw new ErrorHandler(401, "Session is no longer valid.");
+  }
 
   return {
     user: {
@@ -33,8 +61,10 @@ function createAuthResult(user: {
       username: user.username,
       email: user.email,
       role: user.role,
+      isApproved: user.isApproved,
     },
     token,
+    refreshToken,
   };
 }
 
@@ -47,7 +77,13 @@ export async function registerUserService(
 
   try {
     const user = await createUser(input);
-    return createAuthResult(user);
+    return createAuthResult({
+      id: user._id.toString(),
+      username: user.username,
+      email: user.email,
+      role: user.role,
+      isApproved: user.isApproved,
+    });
   } catch (error) {
     if (
       typeof error === "object" &&
@@ -69,7 +105,49 @@ export async function loginUserService(
     throw new ErrorHandler(401, "Invalid email or password.");
   }
 
-  return createAuthResult(user);
+  return createAuthResult({
+    id: user._id.toString(),
+    username: user.username,
+    email: user.email,
+    role: user.role,
+    isApproved: user.isApproved,
+  });
+}
+
+export async function refreshAuthService(refreshToken: string) {
+  let claims: { id: string; tokenUse: string };
+  try {
+    claims = jwt.verify(refreshToken, config.jwtSecret) as typeof claims;
+  } catch {
+    throw new ErrorHandler(401, "Refresh token is invalid or expired.");
+  }
+
+  if (!claims.id || claims.tokenUse !== REFRESH_TOKEN_USE) {
+    throw new ErrorHandler(401, "Refresh token is invalid or expired.");
+  }
+
+  const user = await findUserForRefresh(claims.id);
+  if (
+    !user ||
+    !user.refreshToken ||
+    !matchesRefreshToken(refreshToken, user.refreshToken)
+  ) {
+    throw new ErrorHandler(401, "Refresh token is invalid or expired.");
+  }
+
+  return createAuthResult({
+    id: user._id.toString(),
+    username: user.username,
+    email: user.email,
+    role: user.role,
+    isApproved: user.isApproved,
+  });
+}
+
+export async function logoutUserService(refreshToken?: string) {
+  if (refreshToken) {
+    await clearRefreshToken(refreshToken);
+  }
 }
 
 export async function getAuthenticatedUserService(userId: string) {
@@ -83,5 +161,35 @@ export async function getAuthenticatedUserService(userId: string) {
     username: user.username,
     email: user.email,
     role: user.role,
+    isApproved: user.isApproved,
+  };
+}
+
+export async function listUsersService() {
+  const users = await listUsers();
+  return users.map((user) => ({
+    id: user._id.toString(),
+    username: user.username,
+    email: user.email,
+    role: user.role,
+    isApproved: user.isApproved,
+  }));
+}
+
+export async function updateUserApprovalService(
+  userId: string,
+  isApproved: boolean,
+) {
+  const user = await updateUserApproval(userId, isApproved);
+  if (!user) {
+    throw new ErrorHandler(404, "User not found.");
+  }
+
+  return {
+    id: user._id.toString(),
+    username: user.username,
+    email: user.email,
+    role: user.role,
+    isApproved: user.isApproved,
   };
 }

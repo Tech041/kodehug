@@ -40,31 +40,47 @@ exports.authMiddleware = authMiddleware;
 const jsonwebtoken_1 = __importStar(require("jsonwebtoken"));
 const errorHandler_1 = __importDefault(require("../../common/errorHandler"));
 const default_1 = __importDefault(require("../../../config/default"));
+const auth_repository_1 = require("./auth.repository");
 function authMiddleware(roles = []) {
-    return (req, res, next) => {
+    return async (req, _res, next) => {
         const authHeader = req.headers.authorization;
         if (!authHeader || !authHeader.startsWith("Bearer ")) {
             return next(new errorHandler_1.default(401, "No token provided"));
         }
-        const token = authHeader.split(" ")[1];
+        const token = authHeader.slice("Bearer ".length);
         if (!token) {
             return next(new errorHandler_1.default(401, "No token provided"));
         }
+        let decoded;
         try {
-            const decoded = jsonwebtoken_1.default.verify(token, default_1.default.jwtSecret);
-            //  Role enforcement
-            if (roles.length && !roles.includes(decoded.role)) {
-                return next(new errorHandler_1.default(403, "Forbidden: insufficient role"));
+            const verified = jsonwebtoken_1.default.verify(token, default_1.default.jwtSecret);
+            if (typeof verified === "string" ||
+                typeof verified.id !== "string" ||
+                (verified.role !== "student" && verified.role !== "admin")) {
+                return next(new errorHandler_1.default(401, "Invalid JWT Token"));
             }
-            //pass the decoded to req object
-            req.user = decoded;
-            next();
+            decoded = verified;
         }
-        catch (err) {
-            if (err instanceof jsonwebtoken_1.TokenExpiredError) {
+        catch (error) {
+            if (error instanceof jsonwebtoken_1.TokenExpiredError) {
                 return next(new errorHandler_1.default(401, "Token expired"));
             }
             return next(new errorHandler_1.default(401, "Invalid JWT Token"));
         }
+        if (roles.length) {
+            try {
+                const user = await (0, auth_repository_1.findUserById)(decoded.id);
+                if (!user || !roles.includes(user.role)) {
+                    return next(new errorHandler_1.default(403, "Forbidden: insufficient role"));
+                }
+                decoded.role = user.role;
+                decoded.isApproved = user.isApproved;
+            }
+            catch (error) {
+                return next(error);
+            }
+        }
+        req.user = decoded;
+        return next();
     };
 }

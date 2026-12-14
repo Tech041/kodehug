@@ -156,10 +156,12 @@ export function LoginPage() {
   const setAuth = useAuthStore((state) => state.setAuth);
   const loginMutation = useMutation({
     mutationFn: loginUser,
-    onSuccess: ({ user, token, message }) => {
-      setAuth({ ...user, token });
+    onSuccess: ({ user, token, refreshToken, message }) => {
+      setAuth({ ...user, token, refreshToken });
       toast.success(message);
-      navigate("/dashboard", { replace: true });
+      navigate(user.role === "admin" ? "/admin" : "/dashboard", {
+        replace: true,
+      });
     },
   });
   const {
@@ -238,8 +240,8 @@ export function RegisterPage() {
   const setAuth = useAuthStore((state) => state.setAuth);
   const registerMutation = useMutation({
     mutationFn: registerUser,
-    onSuccess: ({ user, token, message }) => {
-      setAuth({ ...user, token });
+    onSuccess: ({ user, token, refreshToken, message }) => {
+      setAuth({ ...user, token, refreshToken });
       toast.success(message);
       navigate("/dashboard", { replace: true });
     },

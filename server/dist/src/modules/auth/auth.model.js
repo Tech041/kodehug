@@ -19,7 +19,7 @@ const userSchema = new mongoose_1.Schema({
     password: { type: String, required: true, select: false },
     isApproved: { type: Boolean, default: false },
     role: { type: String, enum: ["student", "admin"], default: "student" },
-    refreshToken: { type: String, default: null },
+    refreshToken: { type: String, default: null, select: false },
 });
 userSchema.pre("save", async function () {
     if (!this.isModified("password"))

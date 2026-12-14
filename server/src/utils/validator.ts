@@ -12,6 +12,10 @@ export const registerSchema = z.object({
   password: z.string().min(8),
 });
 
+export const approvalSchema = z.object({
+  isApproved: z.boolean(),
+});
+
 export function validateBody(schema: z.ZodType) {
   return (req: Request, res: Response, next: NextFunction) => {
     const result = schema.safeParse(req.body);

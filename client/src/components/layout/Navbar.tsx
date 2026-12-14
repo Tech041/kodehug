@@ -3,10 +3,12 @@ import { brand } from "../../data/content";
 import { Menu, X } from "lucide-react";
 import { useAppStore } from "../../store/useAppStore";
 import { useAuthStore } from "../../store/useAuthStore";
+import { logoutUser } from "../../service/auth.service";
 
 export default function Navbar() {
   const { menuOpen, toggleMenu, closeMenu } = useAppStore();
-  const { username, token, clearAuth } = useAuthStore();
+  const { username, token, role, clearAuth } = useAuthStore();
+  const dashboardPath = role === "admin" ? "/admin" : "/dashboard";
   return (
     <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-5">
       <Link
@@ -32,14 +34,16 @@ export default function Navbar() {
         <Link to="/services" onClick={closeMenu}>
           Services
         </Link>
-        <Link to="/dashboard" onClick={closeMenu}>
-          Dashboard
+        <Link to={dashboardPath} onClick={closeMenu}>
+          {role === "admin" ? "Admin dashboard" : "Dashboard"}
         </Link>
         {token ? (
           <button
             type="button"
             onClick={() => {
-              clearAuth();
+              void logoutUser()
+                .catch(() => undefined)
+                .finally(clearAuth);
               closeMenu();
             }}
             className="text-left"

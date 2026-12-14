@@ -2,7 +2,11 @@ import { NextFunction, Request, Response } from "express";
 import {
   getAuthenticatedUserService,
   loginUserService,
+  listUsersService,
+  logoutUserService,
+  refreshAuthService,
   registerUserService,
+  updateUserApprovalService,
 } from "./auth.service";
 import ErrorHandler from "../../common/errorHandler";
 
@@ -12,10 +16,13 @@ export const registerUserController = async (
   next: NextFunction,
 ) => {
   try {
+    const result = await registerUserService(req.body);
     return res.status(201).json({
       success: true,
       message: "Account created successfully.",
-      ...(await registerUserService(req.body)),
+      user: result.user,
+      token: result.token,
+      refreshToken: result.refreshToken,
     });
   } catch (error) {
     if (error instanceof ErrorHandler) {
@@ -34,10 +41,13 @@ export const loginUserController = async (
   next: NextFunction,
 ) => {
   try {
+    const result = await loginUserService(req.body);
     return res.status(200).json({
       success: true,
       message: "Login successful.",
-      ...(await loginUserService(req.body)),
+      user: result.user,
+      token: result.token,
+      refreshToken: result.refreshToken,
     });
   } catch (error) {
     if (error instanceof ErrorHandler) {
@@ -62,6 +72,104 @@ export const currentUserController = async (
   } catch (error) {
     if (error instanceof ErrorHandler) {
       return next(error);
+    }
+    return next(
+      new ErrorHandler(
+        500,
+        error instanceof Error ? error.message : "Internal Server Error",
+      ),
+    );
+  }
+};
+
+export const refreshAuthController = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const refreshToken = req.get("X-Refresh-Token");
+    if (!refreshToken) {
+      return next(new ErrorHandler(401, "Refresh token is missing."));
+    }
+    const result = await refreshAuthService(refreshToken);
+    return res.status(200).json({
+      success: true,
+      user: result.user,
+      token: result.token,
+      refreshToken: result.refreshToken,
+    });
+  } catch (error) {
+    if (error instanceof ErrorHandler) return next(error);
+    return next(
+      new ErrorHandler(
+        500,
+        error instanceof Error ? error.message : "Internal Server Error",
+      ),
+    );
+  }
+};
+
+export const logoutUserController = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    await logoutUserService(req.get("X-Refresh-Token"));
+    return res.status(200).json({ success: true, message: "Logged out." });
+  } catch (error) {
+    return next(
+      new ErrorHandler(
+        500,
+        error instanceof Error ? error.message : "Internal Server Error",
+      ),
+    );
+  }
+};
+
+export const listUsersController = async (
+  _req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    return res.status(200).json({
+      success: true,
+      users: await listUsersService(),
+    });
+  } catch (error) {
+    return next(
+      new ErrorHandler(
+        500,
+        error instanceof Error ? error.message : "Internal Server Error",
+      ),
+    );
+  }
+};
+
+export const updateUserApprovalController = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    return res.status(200).json({
+      success: true,
+      user: await updateUserApprovalService(
+        String(req.params.id),
+        req.body.isApproved,
+      ),
+    });
+  } catch (error) {
+    if (error instanceof ErrorHandler) return next(error);
+    if (
+      typeof error === "object" &&
+      error !== null &&
+      "name" in error &&
+      error.name === "CastError"
+    ) {
+      return next(new ErrorHandler(400, "Invalid user ID."));
     }
     return next(
       new ErrorHandler(

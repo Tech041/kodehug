@@ -7,12 +7,11 @@ import { errorMiddleware } from "./common/errorMiddleware";
 import config from "../config/default";
 import ErrorHandler from "./common/errorHandler";
 
-
 const corsOptions = {
   origin: [config.clientUrl],
   credentials: true,
   methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
-  allowedHeaders: ["Content-Type", "Authorization"],
+  allowedHeaders: ["Content-Type", "Authorization", "X-Refresh-Token"],
 };
 
 const app = express();
