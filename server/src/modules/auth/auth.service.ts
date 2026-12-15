@@ -43,7 +43,7 @@ async function createAuthResult(user: {
       tokenUse: "access",
     },
     config.jwtSecret,
-    { expiresIn: "1h" },
+    { expiresIn: "5m" },
   );
   const refreshToken = jwt.sign(
     {
@@ -120,6 +120,7 @@ export async function loginUserService(
 }
 
 export async function refreshAuthService(refreshToken: string) {
+  // console.log(`Refresh token: ${refreshToken}`);
   let claims: RefreshTokenClaims;
   try {
     claims = jwt.verify(refreshToken, config.jwtSecret) as typeof claims;

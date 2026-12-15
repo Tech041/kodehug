@@ -35,9 +35,11 @@ export default function Navbar() {
         <Link to="/services" onClick={closeMenu}>
           Services
         </Link>
-        <Link to={dashboardPath} onClick={closeMenu}>
-          {role === "admin" ? "Admin dashboard" : "Dashboard"}
-        </Link>
+        {role && (
+          <Link to={dashboardPath} onClick={closeMenu}>
+            {role === "admin" ? "Admin dashboard" : "Dashboard"}
+          </Link>
+        )}
         {token ? (
           <button
             type="button"
