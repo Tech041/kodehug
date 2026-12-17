@@ -88,7 +88,10 @@ function RequireAuth() {
     !authIsSynchronized
   ) {
     return (
-      <div role="status" className="px-6 py-16 text-center text-ink/60">
+      <div
+        role="status"
+        className="px-6 py-16 text-center text-ink/60 min-h-screen"
+      >
         Verifying your session…
       </div>
     );
@@ -96,7 +99,7 @@ function RequireAuth() {
 
   if (verification.isError) {
     return (
-      <div className="mx-auto max-w-xl px-6 py-16 text-center">
+      <div className="mx-auto max-w-xl px-6 py-16 text-center min-h-screen">
         <p role="alert" className="text-ink/70">
           We couldn’t verify your session. Your dashboard is unavailable until
           the server can be reached.
