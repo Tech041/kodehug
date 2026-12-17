@@ -59,6 +59,30 @@ export const courses = [
     level: "Project",
     lessons: 16,
   },
+  {
+    id: "javascript-interview",
+    title: "JavaScript Interview prep",
+    description:
+      "Practice JavaScript coding, theory, and problem-solving questions for technical interviews.",
+    level: "Project",
+    lessons: 12,
+  },
+  {
+    id: "react-interview",
+    title: "React Interview prep",
+    description:
+      "Practice  React coding, theory, and problem-solving questions for technical interviews.",
+    level: "Project",
+    lessons: 12,
+  },
+  {
+    id: "nodejs-interview",
+    title: "Node.js Interview prep",
+    description:
+      "Practice  Node.js coding, theory, and problem-solving questions for technical interviews.",
+    level: "Project",
+    lessons: 12,
+  },
 ] as const;
 
 export type CourseId = (typeof courses)[number]["id"];
@@ -134,6 +158,28 @@ export const videoLessons: {
     title: "Connect a MERN application",
     duration: "3:34:55 min",
     youtubeUrl: "https://www.youtube.com/watch?v=F9gB5b4jgOI",
+  },
+
+  {
+    id: "javascript-interview",
+    courseId: "javascript-interview",
+    title: "Prepare for JavaScript interviews",
+    duration: "3:00:41 min",
+    youtubeUrl: "https://www.youtube.com/watch?v=AUTO7ALJk2U",
+  },
+  {
+    id: "react-interview",
+    courseId: "react-interview",
+    title: "Prepare for React interviews",
+    duration: "3:10:06 min",
+    youtubeUrl: "https://www.youtube.com/watch?v=IMEzmmP3WAs",
+  },
+  {
+    id: "nodejs-interview",
+    courseId: "nodejs-interview",
+    title: "Prepare for Node.js interviews",
+    duration: "3:05:12 min",
+    youtubeUrl: "https://www.youtube.com/watch?v=Nz-nPR5YJbw",
   },
 ];
 
