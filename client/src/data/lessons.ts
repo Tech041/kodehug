@@ -231,16 +231,18 @@ const curriculum: TopicCurriculum[] = [
     title: "HTML",
     description: "Structure accessible, meaningful pages with semantic markup.",
     modules: [
-      { title: "Document foundations", explanation: "A valid document starts with a doctype, a language-aware root, useful metadata, and a body for visible content.", language: "HTML", code: "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>{{heading}}</title>\n  </head>\n  <body>\n    <main>\n      <h1>{{heading}}</h1>\n      <p>{{description}}</p>\n    </main>\n  </body>\n</html>" },
-      { title: "Semantic landmarks", explanation: "Landmarks such as main, nav, header, and footer describe a page's structure to browsers and assistive technology.", language: "HTML", code: "<main>\n  <header>\n    <h1>{{heading}}</h1>\n  </header>\n  <{{tag}}>\n    <p>{{description}}</p>\n  </{{tag}}>\n</main>" },
-      { title: "Accessible links", explanation: "A link's text should explain its destination so people can understand it out of context.", language: "HTML", code: "<nav aria-label=\"Primary navigation\">\n  <a href=\"{{route}}\">Explore {{plural}}</a>\n  <a href=\"#details\">Read about {{item}}</a>\n</nav>\n<section id=\"details\">\n  <h2>{{heading}}</h2>\n</section>" },
-      { title: "Useful images", explanation: "Alternative text communicates an image's purpose; decorative images should use an empty alt value.", language: "HTML", code: "<figure>\n  <img src=\"/images/{{item}}.webp\" alt=\"{{description}}\" />\n  <figcaption>{{heading}}</figcaption>\n</figure>" },
-      { title: "Labels and inputs", explanation: "Explicitly associate each label with an input id so the control is easier to identify and operate.", language: "HTML", code: "<form action=\"{{route}}\" method=\"post\">\n  <label for=\"{{field}}\">{{heading}}</label>\n  <input id=\"{{field}}\" name=\"{{field}}\" required />\n  <button type=\"submit\">Save {{item}}</button>\n</form>" },
-      { title: "Form validation", explanation: "Native input types and constraints provide immediate, consistent validation before a form is submitted.", language: "HTML", code: "<form>\n  <label for=\"email\">Email address</label>\n  <input id=\"email\" name=\"email\" type=\"email\" autocomplete=\"email\" required />\n  <label for=\"{{field}}\">{{heading}}</label>\n  <input id=\"{{field}}\" name=\"{{field}}\" minlength=\"3\" required />\n  <button type=\"submit\">Continue</button>\n</form>" },
-      { title: "Lists of content", explanation: "Use list elements when items belong together; the markup then conveys that relationship without styling.", language: "HTML", code: "<section aria-labelledby=\"{{item}}-heading\">\n  <h2 id=\"{{item}}-heading\">{{heading}}</h2>\n  <ul>\n    <li>{{value}}</li>\n    <li>{{description}}</li>\n  </ul>\n</section>" },
-      { title: "Disclosure widgets", explanation: "The details and summary elements provide an accessible, keyboard-friendly way to reveal optional information.", language: "HTML", code: "<details>\n  <summary>About {{item}}</summary>\n  <p>{{description}}</p>\n</details>" },
-      { title: "Tables with context", explanation: "Use a caption and scoped header cells when presenting genuinely tabular data, not for page layout.", language: "HTML", code: "<table>\n  <caption>{{heading}}</caption>\n  <thead><tr><th scope=\"col\">{{field}}</th><th scope=\"col\">Status</th></tr></thead>\n  <tbody><tr><td>{{value}}</td><td>{{status}}</td></tr></tbody>\n</table>" },
-      { title: "Metadata and sharing", explanation: "Descriptive title and description metadata help browsers and search previews communicate what a page contains.", language: "HTML", code: "<head>\n  <title>{{heading}} | Kodehug</title>\n  <meta name=\"description\" content=\"{{description}}\" />\n  <meta property=\"og:title\" content=\"{{heading}}\" />\n</head>" },
+      { title: "What HTML does", explanation: "HTML is the language used to put content on a web page. It tells the browser which parts are headings, paragraphs, links, images, and other page elements.", language: "HTML", code: "<h1>{{heading}}</h1>\n<p>{{description}}</p>\n<a href=\"{{route}}\">Explore {{plural}}</a>" },
+      { title: "Elements and attributes", explanation: "An HTML element is a piece of page content, usually marked by an opening and closing tag. Attributes add information to an element, such as an image description or a link destination.", language: "HTML", code: "<a href=\"{{route}}\" aria-label=\"Explore {{plural}}\">\n  {{heading}}\n</a>" },
+      { title: "Document foundations", explanation: "An HTML document is the complete file for one web page. The head holds page information for the browser; the body holds what people see.", language: "HTML", code: "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>{{heading}}</title>\n  </head>\n  <body>\n    <main>\n      <h1>{{heading}}</h1>\n      <p>{{description}}</p>\n    </main>\n  </body>\n</html>" },
+      { title: "Semantic landmarks", explanation: "Landmark elements are named page regions, such as the main content or navigation. They help browsers and screen readers understand where a page's important parts begin and end.", language: "HTML", code: "<main>\n  <header>\n    <h1>{{heading}}</h1>\n  </header>\n  <{{tag}}>\n    <p>{{description}}</p>\n  </{{tag}}>\n</main>" },
+      { title: "Accessible links", explanation: "A link takes someone to another page or place. Give it words that say where it goes, instead of text like “click here.”", language: "HTML", code: "<nav aria-label=\"Primary navigation\">\n  <a href=\"{{route}}\">Explore {{plural}}</a>\n  <a href=\"#details\">Read about {{item}}</a>\n</nav>\n<section id=\"details\">\n  <h2>{{heading}}</h2>\n</section>" },
+      { title: "Useful images", explanation: "The alt text describes what an image means to someone who cannot see it. Leave alt empty when an image is only decoration.", language: "HTML", code: "<figure>\n  <img src=\"/images/{{item}}.webp\" alt=\"{{description}}\" />\n  <figcaption>{{heading}}</figcaption>\n</figure>" },
+      { title: "Labels and inputs", explanation: "A label tells people what to enter in a form field. Connecting the label to the field lets people click the label and helps assistive tools name the field.", language: "HTML", code: "<form action=\"{{route}}\" method=\"post\">\n  <label for=\"{{field}}\">{{heading}}</label>\n  <input id=\"{{field}}\" name=\"{{field}}\" required />\n  <button type=\"submit\">Save {{item}}</button>\n</form>" },
+      { title: "Form validation", explanation: "Form validation checks that an entry is usable before it is sent. HTML can do simple checks, such as requiring a value or checking that an entry looks like an email address.", language: "HTML", code: "<form>\n  <label for=\"email\">Email address</label>\n  <input id=\"email\" name=\"email\" type=\"email\" autocomplete=\"email\" required />\n  <label for=\"{{field}}\">{{heading}}</label>\n  <input id=\"{{field}}\" name=\"{{field}}\" minlength=\"3\" required />\n  <button type=\"submit\">Continue</button>\n</form>" },
+      { title: "Lists of content", explanation: "Use a list when several items belong together. The browser then knows they form a list even if no special styling is applied.", language: "HTML", code: "<section aria-labelledby=\"{{item}}-heading\">\n  <h2 id=\"{{item}}-heading\">{{heading}}</h2>\n  <ul>\n    <li>{{value}}</li>\n    <li>{{description}}</li>\n  </ul>\n</section>" },
+      { title: "Disclosure widgets", explanation: "A disclosure is content that can be opened or closed. The details and summary elements create one that works with a mouse, keyboard, and screen reader.", language: "HTML", code: "<details>\n  <summary>About {{item}}</summary>\n  <p>{{description}}</p>\n</details>" },
+      { title: "Tables with context", explanation: "An HTML table shows information arranged in rows and columns, like a timetable. A caption and labeled headings explain what the rows and columns mean.", language: "HTML", code: "<table>\n  <caption>{{heading}}</caption>\n  <thead><tr><th scope=\"col\">{{field}}</th><th scope=\"col\">Status</th></tr></thead>\n  <tbody><tr><td>{{value}}</td><td>{{status}}</td></tr></tbody>\n</table>" },
+      { title: "Metadata and sharing", explanation: "Metadata is page information that is not shown in the main content. A title and short description help browsers and link previews identify the page.", language: "HTML", code: "<head>\n  <title>{{heading}} | Kodehug</title>\n  <meta name=\"description\" content=\"{{description}}\" />\n  <meta property=\"og:title\" content=\"{{heading}}\" />\n</head>" },
     ],
   },
   {
@@ -248,15 +250,16 @@ const curriculum: TopicCurriculum[] = [
     title: "CSS",
     description: "Build responsive layouts and polished interfaces with modern CSS.",
     modules: [
-      { title: "Selectors and cascade", explanation: "Selectors target elements, while the cascade resolves competing declarations by origin, specificity, and order.", language: "CSS", code: "{{selector}} {\n  color: {{color}};\n  font-weight: 600;\n}\n{{selector}} h2 {\n  margin-block: 0 0.5rem;\n}" },
-      { title: "The box model", explanation: "Every element has content, padding, border, and margin; border-box sizing makes dimensions easier to reason about.", language: "CSS", code: "*,\n*::before,\n*::after {\n  box-sizing: border-box;\n}\n{{selector}} {\n  max-width: 32rem;\n  padding: {{spacing}};\n  border: 1px solid #dbe5e1;\n}" },
-      { title: "Flexbox alignment", explanation: "Flexbox distributes items along one primary axis and is especially useful for navigation, toolbars, and card headers.", language: "CSS", code: "{{selector}} {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 1rem;\n}" },
-      { title: "Grid layouts", explanation: "CSS Grid controls rows and columns together, making it a strong fit for responsive card collections.", language: "CSS", code: "{{selector}} {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));\n  gap: {{spacing}};\n}" },
-      { title: "Responsive breakpoints", explanation: "A mobile-first media query adds layout changes only when the viewport has enough room for them.", language: "CSS", code: "{{selector}} {\n  display: grid;\n  gap: 1rem;\n}\n@media (min-width: 48rem) {\n  {{selector}} {\n    grid-template-columns: 1fr 1fr;\n    align-items: center;\n  }\n}" },
-      { title: "Custom properties", explanation: "CSS custom properties let a design value be declared once and reused across related components.", language: "CSS", code: ":root {\n  --brand-color: {{color}};\n  --content-gap: {{spacing}};\n}\n{{selector}} {\n  color: var(--brand-color);\n  gap: var(--content-gap);\n}" },
-      { title: "Interactive states", explanation: "Hover and focus-visible styles provide feedback while preserving a clear keyboard focus indicator.", language: "CSS", code: "{{selector}} {\n  transition: background-color 160ms ease, transform 160ms ease;\n}\n{{selector}}:hover {\n  transform: translateY(-2px);\n}\n{{selector}}:focus-visible {\n  outline: 3px solid {{color}};\n  outline-offset: 3px;\n}" },
-      { title: "Typography and rhythm", explanation: "Readable line lengths, deliberate line height, and consistent spacing create visual hierarchy without clutter.", language: "CSS", code: "{{selector}} {\n  max-width: 65ch;\n  font-size: clamp(1rem, 2vw, 1.125rem);\n  line-height: 1.7;\n  margin-block: {{spacing}};\n}" },
-      { title: "Transitions and motion", explanation: "Small transitions can clarify state changes; respect reduced-motion preferences for users who request less animation.", language: "CSS", code: "{{selector}} {\n  transition: opacity 180ms ease, transform 180ms ease;\n}\n@media (prefers-reduced-motion: reduce) {\n  {{selector}} {\n    transition: none;\n  }\n}" },
+      { title: "What CSS does", explanation: "CSS is the language that controls how a web page looks. It can change colors, text size, spacing, and where page elements sit.", language: "CSS", code: "{{selector}} {\n  color: {{color}};\n  padding: {{spacing}};\n}" },
+      { title: "Rules and selectors", explanation: "A CSS rule tells the browser how to style something. The selector names what to style, and the declarations inside the braces say which changes to make.", language: "CSS", code: "{{selector}} {\n  color: {{color}};\n  font-weight: 600;\n}\n{{selector}} h2 {\n  margin-block: 0 0.5rem;\n}" },
+      { title: "The box model", explanation: "The box model is how the browser measures an element: its content, space inside it, border, and outside margin. Setting border-box makes the chosen width include the padding and border.", language: "CSS", code: "*,\n*::before,\n*::after {\n  box-sizing: border-box;\n}\n{{selector}} {\n  max-width: 32rem;\n  padding: {{spacing}};\n  border: 1px solid #dbe5e1;\n}" },
+      { title: "Flexbox alignment", explanation: "Flexbox is a CSS layout tool for placing items in a row or column. It can line them up, space them apart, and let them wrap when space is tight.", language: "CSS", code: "{{selector}} {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 1rem;\n}" },
+      { title: "Grid layouts", explanation: "CSS Grid is a layout tool for arranging items in rows and columns. It is useful when a page needs a clear two-dimensional layout, such as a set of cards.", language: "CSS", code: "{{selector}} {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));\n  gap: {{spacing}};\n}" },
+      { title: "Responsive breakpoints", explanation: "A breakpoint is a screen width where a layout changes. A mobile-first rule keeps the simple layout on small screens and adds columns only when there is room.", language: "CSS", code: "{{selector}} {\n  display: grid;\n  gap: 1rem;\n}\n@media (min-width: 48rem) {\n  {{selector}} {\n    grid-template-columns: 1fr 1fr;\n    align-items: center;\n  }\n}" },
+      { title: "Custom properties", explanation: "A CSS custom property is a named value you can reuse, like a color or spacing size. Change it once and every rule that uses it can update together.", language: "CSS", code: ":root {\n  --brand-color: {{color}};\n  --content-gap: {{spacing}};\n}\n{{selector}} {\n  color: var(--brand-color);\n  gap: var(--content-gap);\n}" },
+      { title: "Interactive states", explanation: "An interactive state is how an element looks while someone uses it, such as pointing at it or reaching it with a keyboard. These styles make the current control easier to see.", language: "CSS", code: "{{selector}} {\n  transition: background-color 160ms ease, transform 160ms ease;\n}\n{{selector}}:hover {\n  transform: translateY(-2px);\n}\n{{selector}}:focus-visible {\n  outline: 3px solid {{color}};\n  outline-offset: 3px;\n}" },
+      { title: "Typography and rhythm", explanation: "Typography is the way text looks. A comfortable line length, readable line spacing, and repeated gaps make a page easier to scan.", language: "CSS", code: "{{selector}} {\n  max-width: 65ch;\n  font-size: clamp(1rem, 2vw, 1.125rem);\n  line-height: 1.7;\n  margin-block: {{spacing}};\n}" },
+      { title: "Transitions and motion", explanation: "A transition makes a visual change happen gradually instead of instantly. Keep motion subtle and turn it off for people who prefer reduced animation.", language: "CSS", code: "{{selector}} {\n  transition: opacity 180ms ease, transform 180ms ease;\n}\n@media (prefers-reduced-motion: reduce) {\n  {{selector}} {\n    transition: none;\n  }\n}" },
       { title: "Component styling", explanation: "A component class keeps styles focused and composable; avoid relying on broad element selectors for app-specific layout.", language: "CSS", code: "{{selector}} {\n  display: grid;\n  gap: 0.75rem;\n  padding: {{spacing}};\n  border-radius: 1rem;\n  background: white;\n  box-shadow: 0 12px 30px rgb(16 48 43 / 8%);\n}" },
     ],
   },
@@ -265,13 +268,14 @@ const curriculum: TopicCurriculum[] = [
     title: "Tailwind CSS",
     description: "Compose responsive, consistent UI directly with utility classes.",
     modules: [
-      { title: "Utility-first basics", explanation: "Utility classes apply small, explicit styles in markup, making a component's spacing and hierarchy easy to scan.", language: "HTML", code: "<article class=\"{{utility}}\">\n  <p class=\"text-sm opacity-80\">{{item}}</p>\n  <h2 class=\"mt-2 text-2xl font-bold\">{{heading}}</h2>\n</article>" },
-      { title: "Spacing and sizing", explanation: "Spacing utilities use a consistent scale; max-width and full-width rules help content adapt to its container.", language: "HTML", code: "<section class=\"mx-auto w-full max-w-3xl px-4 py-8\">\n  <div class=\"space-y-4\">\n    <h2 class=\"text-2xl font-semibold\">{{heading}}</h2>\n    <p class=\"leading-7 text-slate-600\">{{description}}</p>\n  </div>\n</section>" },
-      { title: "Responsive layouts", explanation: "Responsive prefixes apply a utility at a breakpoint and above, keeping the base layout suitable for small screens.", language: "HTML", code: "<div class=\"grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3\">\n  <article class=\"{{utility}}\">{{heading}}</article>\n  <article class=\"{{utility}}\">{{description}}</article>\n</div>" },
-      { title: "Flexbox utilities", explanation: "Flex utilities align and distribute related items; combine them with gap utilities for predictable spacing.", language: "HTML", code: "<header class=\"flex flex-wrap items-center justify-between gap-4\">\n  <h2 class=\"text-xl font-bold\">{{heading}}</h2>\n  <a class=\"font-semibold text-teal-700 underline-offset-4 hover:underline\" href=\"{{route}}\">\n    View {{plural}}\n  </a>\n</header>" },
-      { title: "Grid utilities", explanation: "Grid column utilities create a clear responsive structure without maintaining separate layout stylesheets.", language: "HTML", code: "<div class=\"grid gap-5 sm:grid-cols-2\">\n  <article class=\"rounded-2xl border border-slate-200 p-5\">\n    <h3 class=\"font-semibold\">{{heading}}</h3>\n    <p class=\"mt-2 text-slate-600\">{{description}}</p>\n  </article>\n</div>" },
-      { title: "Interactive variants", explanation: "State variants such as hover, focus-visible, and disabled keep interactive feedback close to the element.", language: "HTML", code: "<button class=\"rounded-xl bg-teal-700 px-5 py-3 font-semibold text-white transition hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 disabled:opacity-50\">\n  Save {{item}}\n</button>" },
-      { title: "Dark mode", explanation: "Dark-mode variants let foreground, border, and surface colors switch together when the app enables dark mode.", language: "HTML", code: "<article class=\"rounded-2xl bg-white p-6 text-slate-900 dark:bg-slate-900 dark:text-white\">\n  <h2 class=\"text-xl font-bold\">{{heading}}</h2>\n  <p class=\"mt-2 text-slate-600 dark:text-slate-300\">{{description}}</p>\n</article>" },
+      { title: "What Tailwind CSS does", explanation: "Tailwind CSS is a styling toolkit. Instead of writing a separate CSS rule for every element, you add ready-made class names in HTML to set its look and layout.", language: "HTML", code: "<article class=\"rounded-xl bg-white p-5 shadow-sm\">\n  <h2 class=\"text-xl font-bold\">{{heading}}</h2>\n  <p class=\"mt-2 text-slate-600\">{{description}}</p>\n</article>" },
+      { title: "Utility classes", explanation: "A utility class is a short class name for one styling job, such as adding padding or changing text color. Combining a few utilities styles an element directly in its HTML.", language: "HTML", code: "<article class=\"{{utility}}\">\n  <p class=\"text-sm opacity-80\">{{item}}</p>\n  <h2 class=\"mt-2 text-2xl font-bold\">{{heading}}</h2>\n</article>" },
+      { title: "Spacing and sizing", explanation: "Spacing and sizing classes set how wide an element is and how much room sits inside or between elements. Tailwind's ready-made sizes help keep a page consistent.", language: "HTML", code: "<section class=\"mx-auto w-full max-w-3xl px-4 py-8\">\n  <div class=\"space-y-4\">\n    <h2 class=\"text-2xl font-semibold\">{{heading}}</h2>\n    <p class=\"leading-7 text-slate-600\">{{description}}</p>\n  </div>\n</section>" },
+      { title: "Responsive layouts", explanation: "A responsive layout changes to fit the screen. In Tailwind, a prefix such as md: means “use this style on medium screens and larger”; the unprefixed style is used first.", language: "HTML", code: "<div class=\"grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3\">\n  <article class=\"{{utility}}\">{{heading}}</article>\n  <article class=\"{{utility}}\">{{description}}</article>\n</div>" },
+      { title: "Flexbox utilities", explanation: "These classes turn an element into a flexible row or column and control how its children line up. The gap class adds even space between them.", language: "HTML", code: "<header class=\"flex flex-wrap items-center justify-between gap-4\">\n  <h2 class=\"text-xl font-bold\">{{heading}}</h2>\n  <a class=\"font-semibold text-teal-700 underline-offset-4 hover:underline\" href=\"{{route}}\">\n    View {{plural}}\n  </a>\n</header>" },
+      { title: "Grid utilities", explanation: "Grid classes place content into columns and rows. A responsive prefix can add another column when the screen is wide enough.", language: "HTML", code: "<div class=\"grid gap-5 sm:grid-cols-2\">\n  <article class=\"rounded-2xl border border-slate-200 p-5\">\n    <h3 class=\"font-semibold\">{{heading}}</h3>\n    <p class=\"mt-2 text-slate-600\">{{description}}</p>\n  </article>\n</div>" },
+      { title: "Interactive variants", explanation: "A variant adds a style only in a certain situation. For example, hover: changes a button when a pointer is over it, and disabled: changes it when it cannot be used.", language: "HTML", code: "<button class=\"rounded-xl bg-teal-700 px-5 py-3 font-semibold text-white transition hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 disabled:opacity-50\">\n  Save {{item}}\n</button>" },
+      { title: "Dark mode", explanation: "Dark mode uses darker page backgrounds and lighter text. Tailwind's dark: prefix applies the alternate styles when dark mode is enabled.", language: "HTML", code: "<article class=\"rounded-2xl bg-white p-6 text-slate-900 dark:bg-slate-900 dark:text-white\">\n  <h2 class=\"text-xl font-bold\">{{heading}}</h2>\n  <p class=\"mt-2 text-slate-600 dark:text-slate-300\">{{description}}</p>\n</article>" },
       { title: "Accessible focus", explanation: "Visible focus rings make keyboard navigation understandable; use the same accessible emphasis as hover feedback.", language: "HTML", code: "<a class=\"inline-flex items-center rounded-lg px-3 py-2 text-teal-800 hover:bg-teal-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700\" href=\"{{route}}\">\n  Explore {{plural}}\n</a>" },
       { title: "Reusable component patterns", explanation: "Group repeated utility combinations into a component when it improves consistency and reduces copy-paste drift.", language: "HTML", code: "<article class=\"overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm\">\n  <div class=\"p-5\">\n    <p class=\"text-xs font-semibold uppercase tracking-wide text-teal-700\">{{item}}</p>\n    <h2 class=\"mt-2 text-xl font-bold\">{{heading}}</h2>\n  </div>\n</article>" },
       { title: "Arbitrary values carefully", explanation: "Arbitrary values solve an occasional design need, but design tokens and standard utilities are easier to maintain.", language: "HTML", code: "<div class=\"mx-auto max-w-[72rem] px-4\">\n  <section class=\"rounded-[1.25rem] bg-slate-50 p-6\">\n    <h2 class=\"text-[clamp(1.5rem,4vw,2.5rem)] font-bold\">{{heading}}</h2>\n  </section>\n</div>" },
@@ -282,16 +286,19 @@ const curriculum: TopicCurriculum[] = [
     title: "JavaScript",
     description: "Learn core language features, browser APIs, and asynchronous patterns.",
     modules: [
-      { title: "Values and variables", explanation: "Use const for bindings that should not be reassigned and let when reassignment is part of the logic.", language: "JavaScript", code: "const {{variable}} = {\n  {{field}}: \"{{value}}\",\n  status: \"{{status}}\",\n};\n\nconsole.log({{variable}}.{{field}});" },
-      { title: "Functions and parameters", explanation: "Small functions make behavior reusable; explicit parameters make dependencies visible to callers.", language: "JavaScript", code: "function format{{item}}(value) {\n  return `${value.{{field}}} ({{status}})`;\n}\n\nconst label = format{{item}}({ {{field}}: \"{{value}}\" });\nconsole.log(label);" },
-      { title: "Arrays and transformations", explanation: "Array methods such as map and filter express transformations without mutating the original collection.", language: "JavaScript", code: "const {{plural}} = [\n  { {{field}}: \"{{value}}\", status: \"{{status}}\" },\n  { {{field}}: \"More {{item}}\", status: \"draft\" },\n];\n\nconst visible{{plural}} = {{plural}}.filter((entry) => entry.status !== \"draft\");\nconst labels = visible{{plural}}.map((entry) => entry.{{field}});\nconsole.log(labels);" },
-      { title: "Objects and destructuring", explanation: "Destructuring pulls named values from objects and keeps code concise when passing data between functions.", language: "JavaScript", code: "const {{variable}} = {\n  {{field}}: \"{{value}}\",\n  status: \"{{status}}\",\n};\n\nconst { {{field}}: label, status } = {{variable}};\nconsole.log(`${label}: ${status}`);" },
-      { title: "DOM events", explanation: "Event listeners connect user actions to behavior; query a specific element and respond to its event.", language: "JavaScript", code: "const button = document.querySelector(\"#save-{{item}}\");\n\nbutton?.addEventListener(\"click\", () => {\n  console.log(\"Saved {{item}}\");\n});" },
-      { title: "Promises and async", explanation: "Async functions make promise-based workflows readable; await pauses within the function until a promise settles.", language: "JavaScript", code: "async function load{{item}}() {\n  const response = await fetch(\"{{route}}\");\n  if (!response.ok) throw new Error(\"Could not load {{plural}}\");\n  return response.json();\n}\n\nload{{item}}().then(console.log).catch(console.error);" },
-      { title: "Error handling", explanation: "Handle expected failures at the boundary where you can provide useful recovery or context.", language: "JavaScript", code: "try {\n  const response = await fetch(\"{{route}}\");\n  if (!response.ok) throw new Error(`Request failed: ${response.status}`);\n  const data = await response.json();\n  console.log(data);\n} catch (error) {\n  console.error(\"Unable to load {{plural}}\", error);\n}" },
-      { title: "Modules", explanation: "ES modules keep related functionality together and make dependencies explicit with import and export.", language: "JavaScript", code: "// {{item}}.js\nexport function create{{item}}(values) {\n  return { {{field}}: values.{{field}}, status: \"{{status}}\" };\n}\n\n// app.js\nimport { create{{item}} } from \"./{{item}}.js\";\nconsole.log(create{{item}}({ {{field}}: \"{{value}}\" }));" },
-      { title: "Map and Set", explanation: "Map is useful for keyed lookups, while Set stores unique values without requiring object-shaped keys.", language: "JavaScript", code: "const byId = new Map();\nbyId.set(\"{{item}}-1\", { {{field}}: \"{{value}}\" });\n\nconst statuses = new Set([\"{{status}}\", \"draft\", \"{{status}}\"]);\nconsole.log(byId.get(\"{{item}}-1\"), [...statuses]);" },
-      { title: "Reusable data pipeline", explanation: "A pipeline separates validation, transformation, and display so each step can be understood and tested independently.", language: "JavaScript", code: "const normalize = (value) => value.trim();\nconst isUseful = (value) => value.length > 0;\n\nconst result = [\" {{value}} \", \"   \"]\n  .map(normalize)\n  .filter(isUseful);\nconsole.log(result);" },
+      { title: "What JavaScript does", explanation: "JavaScript is a programming language that makes web pages respond to people. It can update the page, check form entries, and send or receive information.", language: "JavaScript", code: "const message = \"{{heading}}\";\nconsole.log(message);" },
+      { title: "Values and variables", explanation: "A value is information a program can use. A variable is a named place to keep a value so the program can refer to it later. Use const when the name should keep pointing to the same value, and let when you need to assign it a different value.", language: "JavaScript", code: "const {{variable}} = {\n  {{field}}: \"{{value}}\",\n  status: \"{{status}}\",\n};\n\nconsole.log({{variable}}.{{field}});" },
+      { title: "Functions and parameters", explanation: "A function is a named set of steps that performs a job. A parameter is an input the function needs; the return value is the result it gives back.", language: "JavaScript", code: "function format{{item}}(value) {\n  return `${value.{{field}}} ({{status}})`;\n}\n\nconst label = format{{item}}({ {{field}}: \"{{value}}\" });\nconsole.log(label);" },
+      { title: "Arrays: ordered lists", explanation: "An array is one variable that holds an ordered list of values. Each value has a numbered position, starting at zero, so you can get an item by its position.", language: "JavaScript", code: "const scores = [8, 10, 7];\n\nconsole.log(scores[0]); // 8\nconsole.log(scores.length); // 3" },
+      { title: "Array methods: map and filter", explanation: "An array method is a built-in action you can use on a list. map makes a new list by changing each item; filter makes a new list containing only the items that pass a check.", language: "JavaScript", code: "const scores = [8, 10, 7];\n\nconst doubled = scores.map((score) => score * 2);\nconst passing = scores.filter((score) => score >= 8);\n\nconsole.log(doubled); // [16, 20, 14]\nconsole.log(passing); // [8, 10]" },
+      { title: "Array methods: find and forEach", explanation: "find gives you the first item that matches a check. forEach runs an action once for every item; use it when you want to do something, rather than make a new list.", language: "JavaScript", code: "const scores = [8, 10, 7];\n\nconst firstHighScore = scores.find((score) => score > 9);\nscores.forEach((score) => console.log(`Score: ${score}`));\n\nconsole.log(firstHighScore); // 10" },
+      { title: "Objects and destructuring", explanation: "An object keeps related information together under names, such as a person's name and email. Destructuring is a short way to copy named values out of an object.", language: "JavaScript", code: "const {{variable}} = {\n  {{field}}: \"{{value}}\",\n  status: \"{{status}}\",\n};\n\nconst { {{field}}: label, status } = {{variable}};\nconsole.log(`${label}: ${status}`);" },
+      { title: "DOM events", explanation: "The DOM is the browser's in-memory version of a web page. An event is something that happens on it, such as a button click; JavaScript can listen and respond.", language: "JavaScript", code: "const button = document.querySelector(\"#save-{{item}}\");\n\nbutton?.addEventListener(\"click\", () => {\n  console.log(\"Saved {{item}}\");\n});" },
+      { title: "Promises and async", explanation: "A promise is JavaScript's way of representing work that will finish later, such as a network request. async and await let you write code that waits for that result in a readable order.", language: "JavaScript", code: "async function load{{item}}() {\n  const response = await fetch(\"{{route}}\");\n  if (!response.ok) throw new Error(\"Could not load {{plural}}\");\n  return response.json();\n}\n\nload{{item}}().then(console.log).catch(console.error);" },
+      { title: "Error handling", explanation: "An error means the program could not complete an operation. try and catch let you detect a failure and respond with a useful message instead of silently continuing.", language: "JavaScript", code: "try {\n  const response = await fetch(\"{{route}}\");\n  if (!response.ok) throw new Error(`Request failed: ${response.status}`);\n  const data = await response.json();\n  console.log(data);\n} catch (error) {\n  console.error(\"Unable to load {{plural}}\", error);\n}" },
+      { title: "Modules", explanation: "A module is a file that can share selected values or functions with other files. export shares something; import lets another file use it.", language: "JavaScript", code: "// {{item}}.js\nexport function create{{item}}(values) {\n  return { {{field}}: values.{{field}}, status: \"{{status}}\" };\n}\n\n// app.js\nimport { create{{item}} } from \"./{{item}}.js\";\nconsole.log(create{{item}}({ {{field}}: \"{{value}}\" }));" },
+      { title: "Map and Set", explanation: "A Map stores values under keys so you can look them up later. A Set stores values only once, which is useful when duplicates should be removed.", language: "JavaScript", code: "const byId = new Map();\nbyId.set(\"{{item}}-1\", { {{field}}: \"{{value}}\" });\n\nconst statuses = new Set([\"{{status}}\", \"draft\", \"{{status}}\"]);\nconsole.log(byId.get(\"{{item}}-1\"), [...statuses]);" },
+      { title: "Reusable data pipeline", explanation: "A data pipeline is a series of steps that prepares information for use. This example cleans text first, then removes entries that are empty.", language: "JavaScript", code: "const normalize = (value) => value.trim();\nconst isUseful = (value) => value.length > 0;\n\nconst result = [\" {{value}} \", \"   \"]\n  .map(normalize)\n  .filter(isUseful);\nconsole.log(result);" },
     ],
   },
   {
@@ -333,16 +340,17 @@ const curriculum: TopicCurriculum[] = [
     title: "Node.js",
     description: "Use the JavaScript runtime for servers, scripts, and reliable tooling.",
     modules: [
+      { title: "What Node.js does", explanation: "Node.js lets JavaScript run outside a web page, for example on a computer or web server. It gives JavaScript tools to work with files, network requests, and server processes.", language: "JavaScript", code: "console.log(\"Hello from Node.js\");\nconsole.log(\"Running on Node\", process.version);" },
       { title: "Modules and entry points", explanation: "Node's module system lets files expose focused functions and import only the dependencies they need.", language: "JavaScript", code: "// {{item}}.js\nexport function describe{{item}}(value) {\n  return `${value.{{field}}} is {{status}}`;\n}\n\n// app.js\nimport { describe{{item}} } from \"./{{item}}.js\";\nconsole.log(describe{{item}}({ {{field}}: \"{{value}}\" }));" },
-      { title: "Environment configuration", explanation: "Read environment-specific configuration at runtime instead of hard-coding secrets or deployment details.", language: "JavaScript", code: "const port = Number(process.env.PORT ?? 3000);\nconst environment = process.env.NODE_ENV ?? \"development\";\n\nconsole.log(`Starting {{item}} service in ${environment} on ${port}`);" },
-      { title: "HTTP server basics", explanation: "The built-in HTTP module can create a small server; production APIs commonly use a framework for routing and middleware.", language: "JavaScript", code: "import { createServer } from \"node:http\";\n\nconst server = createServer((request, response) => {\n  response.writeHead(200, { \"content-type\": \"application/json\" });\n  response.end(JSON.stringify({ message: \"{{heading}}\" }));\n});\n\nserver.listen(3000);" },
-      { title: "Async file access", explanation: "Promise-based filesystem APIs avoid blocking the event loop while a file is read or written.", language: "JavaScript", code: "import { readFile } from \"node:fs/promises\";\n\nasync function read{{item}}(path) {\n  const content = await readFile(path, \"utf8\");\n  return content.trim();\n}\n\nread{{item}}(\"./{{item}}.txt\").then(console.log).catch(console.error);" },
-      { title: "Path safety", explanation: "Use the path module to build platform-correct paths and resolve files relative to a known directory.", language: "JavaScript", code: "import path from \"node:path\";\nimport { fileURLToPath } from \"node:url\";\n\nconst currentFile = fileURLToPath(import.meta.url);\nconst currentDirectory = path.dirname(currentFile);\nconst dataFile = path.join(currentDirectory, \"data\", \"{{item}}.json\");\nconsole.log(dataFile);" },
-      { title: "Events", explanation: "EventEmitter decouples a producer from listeners; register listeners deliberately and remove them when they are no longer needed.", language: "JavaScript", code: "import { EventEmitter } from \"node:events\";\n\nconst events = new EventEmitter();\nevents.on(\"{{item}}:created\", (value) => {\n  console.log(\"Created:\", value.{{field}});\n});\nevents.emit(\"{{item}}:created\", { {{field}}: \"{{value}}\" });" },
-      { title: "Streams", explanation: "Streams process data in chunks, which is more memory-efficient than loading a large file fully into memory.", language: "JavaScript", code: "import { createReadStream } from \"node:fs\";\n\nconst stream = createReadStream(\"./{{item}}.log\", { encoding: \"utf8\" });\nstream.on(\"data\", (chunk) => process.stdout.write(chunk));\nstream.on(\"error\", (error) => console.error(\"Read failed\", error));" },
-      { title: "Input validation", explanation: "Treat command-line arguments and other external input as untrusted; validate before using them in file or database operations.", language: "JavaScript", code: "function parse{{item}}Name(value) {\n  if (typeof value !== \"string\" || value.trim().length < 2) {\n    throw new TypeError(\"{{item}} name must contain at least two characters\");\n  }\n  return value.trim();\n}\nconsole.log(parse{{item}}Name(\"{{value}}\"));" },
-      { title: "Graceful shutdown", explanation: "A graceful shutdown stops accepting new work and gives current work a chance to finish before the process exits.", language: "JavaScript", code: "const server = createServer((request, response) => response.end(\"ok\"));\nserver.listen(3000);\n\nprocess.on(\"SIGTERM\", () => {\n  server.close(() => {\n    console.log(\"{{item}} service stopped cleanly\");\n  });\n});" },
-      { title: "Testable modules", explanation: "Keep side effects behind explicit functions so core logic can be imported and tested without starting the whole application.", language: "JavaScript", code: "export function summarize{{item}}(entries) {\n  return entries.map((entry) => entry.{{field}}).join(\", \");\n}\n\nconst sample = [{ {{field}}: \"{{value}}\" }];\nconsole.log(summarize{{item}}(sample));" },
+      { title: "Environment configuration", explanation: "Environment variables are settings supplied to a program when it starts. They let the same code use different ports or service addresses on a developer's computer and in production.", language: "JavaScript", code: "const port = Number(process.env.PORT ?? 3000);\nconst environment = process.env.NODE_ENV ?? \"development\";\n\nconsole.log(`Starting {{item}} service in ${environment} on ${port}`);" },
+      { title: "HTTP server basics", explanation: "An HTTP server waits for requests from browsers or other programs, then sends back a response. Node's built-in HTTP tools can create a basic server.", language: "JavaScript", code: "import { createServer } from \"node:http\";\n\nconst server = createServer((request, response) => {\n  response.writeHead(200, { \"content-type\": \"application/json\" });\n  response.end(JSON.stringify({ message: \"{{heading}}\" }));\n});\n\nserver.listen(3000);" },
+      { title: "Async file access", explanation: "Reading a file can take time. Node's promise-based file tools let the program wait for the result without freezing other work.", language: "JavaScript", code: "import { readFile } from \"node:fs/promises\";\n\nasync function read{{item}}(path) {\n  const content = await readFile(path, \"utf8\");\n  return content.trim();\n}\n\nread{{item}}(\"./{{item}}.txt\").then(console.log).catch(console.error);" },
+      { title: "Path safety", explanation: "A path tells the computer where a file lives. Node's path tools join path parts correctly for the current operating system.", language: "JavaScript", code: "import path from \"node:path\";\nimport { fileURLToPath } from \"node:url\";\n\nconst currentFile = fileURLToPath(import.meta.url);\nconst currentDirectory = path.dirname(currentFile);\nconst dataFile = path.join(currentDirectory, \"data\", \"{{item}}.json\");\nconsole.log(dataFile);" },
+      { title: "Events", explanation: "An event is a named signal that something happened. One part of a program can send the signal, while another part listens and responds.", language: "JavaScript", code: "import { EventEmitter } from \"node:events\";\n\nconst events = new EventEmitter();\nevents.on(\"{{item}}:created\", (value) => {\n  console.log(\"Created:\", value.{{field}});\n});\nevents.emit(\"{{item}}:created\", { {{field}}: \"{{value}}\" });" },
+      { title: "Streams", explanation: "A stream handles a large file a small piece at a time instead of loading the whole file into memory at once.", language: "JavaScript", code: "import { createReadStream } from \"node:fs\";\n\nconst stream = createReadStream(\"./{{item}}.log\", { encoding: \"utf8\" });\nstream.on(\"data\", (chunk) => process.stdout.write(chunk));\nstream.on(\"error\", (error) => console.error(\"Read failed\", error));" },
+      { title: "Input validation", explanation: "Input validation checks information coming from outside the program before using it. It catches missing or wrongly shaped values early.", language: "JavaScript", code: "function parse{{item}}Name(value) {\n  if (typeof value !== \"string\" || value.trim().length < 2) {\n    throw new TypeError(\"{{item}} name must contain at least two characters\");\n  }\n  return value.trim();\n}\nconsole.log(parse{{item}}Name(\"{{value}}\"));" },
+      { title: "Graceful shutdown", explanation: "A graceful shutdown closes a server carefully: it stops taking new requests and gives current requests time to finish before the program exits.", language: "JavaScript", code: "const server = createServer((request, response) => response.end(\"ok\"));\nserver.listen(3000);\n\nprocess.on(\"SIGTERM\", () => {\n  server.close(() => {\n    console.log(\"{{item}} service stopped cleanly\");\n  });\n});" },
+      { title: "Testable modules", explanation: "A testable module keeps its main work in functions that can be called on their own. This makes it possible to check the logic without starting the whole server.", language: "JavaScript", code: "export function summarize{{item}}(entries) {\n  return entries.map((entry) => entry.{{field}}).join(\", \");\n}\n\nconst sample = [{ {{field}}: \"{{value}}\" }];\nconsole.log(summarize{{item}}(sample));" },
     ],
   },
   {
@@ -350,16 +358,17 @@ const curriculum: TopicCurriculum[] = [
     title: "Express",
     description: "Design clean HTTP APIs with routes, middleware, and centralized errors.",
     modules: [
-      { title: "Create an application", explanation: "An Express app composes middleware and routes; JSON parsing should be registered before handlers that read request bodies.", language: "JavaScript", code: "import express from \"express\";\n\nconst app = express();\napp.use(express.json());\napp.get(\"{{route}}\", (_request, response) => {\n  response.json({ message: \"{{heading}}\" });\n});\n\napp.listen(3000);" },
-      { title: "Route parameters", explanation: "Route parameters identify a resource in the URL; validate them before querying or mutating stored data.", language: "JavaScript", code: "app.get(\"{{route}}/:id\", async (request, response) => {\n  const { id } = request.params;\n  if (!/^[a-f0-9]{24}$/i.test(id)) {\n    return response.status(400).json({ message: \"Invalid id\" });\n  }\n  response.json({ id, type: \"{{item}}\" });\n});" },
-      { title: "Request body validation", explanation: "Validate a request body at the API boundary and return a clear client error before business logic runs.", language: "JavaScript", code: "app.post(\"{{route}}\", (request, response) => {\n  const { {{field}} } = request.body;\n  if (typeof {{field}} !== \"string\" || !{{field}}.trim()) {\n    return response.status(400).json({ message: \"{{field}} is required\" });\n  }\n  response.status(201).json({ {{field}}: {{field}}.trim() });\n});" },
-      { title: "Middleware", explanation: "Middleware handles cross-cutting request behavior and must either end the response or pass control onward.", language: "JavaScript", code: "function requestLogger(request, _response, next) {\n  console.info(request.method, request.path);\n  next();\n}\n\napp.use(requestLogger);\napp.get(\"{{route}}\", (_request, response) => {\n  response.json({ message: \"{{heading}}\" });\n});" },
-      { title: "Async route errors", explanation: "Forward asynchronous failures to centralized error middleware rather than returning an ambiguous success response.", language: "JavaScript", code: "app.get(\"{{route}}\", async (request, response, next) => {\n  try {\n    const result = await load{{item}}(request.params.id);\n    if (!result) return response.status(404).json({ message: \"{{item}} not found\" });\n    response.json(result);\n  } catch (error) {\n    next(error);\n  }\n});" },
-      { title: "Central error middleware", explanation: "An error handler registered after routes gives the API one consistent place to report failures.", language: "JavaScript", code: "app.use((error, _request, response, _next) => {\n  console.error(error);\n  response.status(error.statusCode ?? 500).json({\n    success: false,\n    message: error.message ?? \"Internal server error\",\n  });\n});" },
-      { title: "Router modules", explanation: "An Express Router groups related endpoints so application setup stays small and route ownership stays clear.", language: "JavaScript", code: "import { Router } from \"express\";\n\nconst {{item}}Router = Router();\n{{item}}Router.get(\"/\", list{{plural}});\n{{item}}Router.post(\"/\", create{{item}});\n\napp.use(\"{{route}}\", {{item}}Router);" },
-      { title: "Status codes and responses", explanation: "Choose status codes that describe the result: 201 for creation, 204 for an empty success, and 404 for a missing resource.", language: "JavaScript", code: "app.post(\"{{route}}\", async (request, response) => {\n  const created = await create{{item}}(request.body);\n  response.status(201).json({ success: true, data: created });\n});\n\napp.delete(\"{{route}}/:id\", async (_request, response) => {\n  response.status(204).end();\n});" },
-      { title: "Pagination", explanation: "Bound page size and return pagination metadata so a client can navigate large collections predictably.", language: "JavaScript", code: "app.get(\"{{route}}\", async (request, response) => {\n  const page = Math.max(1, Number(request.query.page) || 1);\n  const limit = Math.min(50, Math.max(1, Number(request.query.limit) || 10));\n  const data = await list{{plural}}({ page, limit });\n  response.json({ data, page, limit });\n});" },
-      { title: "CORS and security boundaries", explanation: "Configure cross-origin access deliberately for known frontend origins and avoid exposing every API to arbitrary sites.", language: "JavaScript", code: "import cors from \"cors\";\n\napp.use(cors({\n  origin: process.env.CLIENT_ORIGIN,\n  methods: [\"GET\", \"POST\", \"PATCH\", \"DELETE\"],\n}));\napp.use(express.json({ limit: \"32kb\" }));" },
+      { title: "What Express does", explanation: "Express is a small toolkit built on Node.js for receiving web requests and sending responses. It helps organize URLs, request handling, and shared checks such as logging.", language: "JavaScript", code: "import express from \"express\";\n\nconst app = express();\napp.get(\"/hello\", (_request, response) => {\n  response.send(\"Hello from Express\");\n});\n\napp.listen(3000);" },
+      { title: "Create an application", explanation: "An Express application is the server program that receives web requests. You add request-reading tools and routes to it before telling it which port to listen on.", language: "JavaScript", code: "import express from \"express\";\n\nconst app = express();\napp.use(express.json());\napp.get(\"{{route}}\", (_request, response) => {\n  response.json({ message: \"{{heading}}\" });\n});\n\napp.listen(3000);" },
+      { title: "Route parameters", explanation: "A route parameter is a changing part of a URL, such as the id in /courses/42. Read it from the request and check it before looking up or changing data.", language: "JavaScript", code: "app.get(\"{{route}}/:id\", async (request, response) => {\n  const { id } = request.params;\n  if (!/^[a-f0-9]{24}$/i.test(id)) {\n    return response.status(400).json({ message: \"Invalid id\" });\n  }\n  response.json({ id, type: \"{{item}}\" });\n});" },
+      { title: "Request body validation", explanation: "The request body contains information a visitor sends to the server, such as a form submission. Check that information before saving or using it.", language: "JavaScript", code: "app.post(\"{{route}}\", (request, response) => {\n  const { {{field}} } = request.body;\n  if (typeof {{field}} !== \"string\" || !{{field}}.trim()) {\n    return response.status(400).json({ message: \"{{field}} is required\" });\n  }\n  response.status(201).json({ {{field}}: {{field}}.trim() });\n});" },
+      { title: "Middleware", explanation: "Middleware is a function that runs while a request travels through the server. It can check or prepare the request, then pass it to the next function or send a response.", language: "JavaScript", code: "function requestLogger(request, _response, next) {\n  console.info(request.method, request.path);\n  next();\n}\n\napp.use(requestLogger);\napp.get(\"{{route}}\", (_request, response) => {\n  response.json({ message: \"{{heading}}\" });\n});" },
+      { title: "Async route errors", explanation: "A route may need to wait for a database or other slow task. If that task fails, pass the problem to the server's error handler so the visitor gets a clear failure response.", language: "JavaScript", code: "app.get(\"{{route}}\", async (request, response, next) => {\n  try {\n    const result = await load{{item}}(request.params.id);\n    if (!result) return response.status(404).json({ message: \"{{item}} not found\" });\n    response.json(result);\n  } catch (error) {\n    next(error);\n  }\n});" },
+      { title: "Central error middleware", explanation: "An error handler is middleware that runs when a route reports a problem. Keeping one handler makes error responses consistent across the app.", language: "JavaScript", code: "app.use((error, _request, response, _next) => {\n  console.error(error);\n  response.status(error.statusCode ?? 500).json({\n    success: false,\n    message: error.message ?? \"Internal server error\",\n  });\n});" },
+      { title: "Router modules", explanation: "A router is a small group of related URLs and their handlers. Keeping routes together makes a large server easier to navigate.", language: "JavaScript", code: "import { Router } from \"express\";\n\nconst {{item}}Router = Router();\n{{item}}Router.get(\"/\", list{{plural}});\n{{item}}Router.post(\"/\", create{{item}});\n\napp.use(\"{{route}}\", {{item}}Router);" },
+      { title: "Status codes and responses", explanation: "A status code is a number that tells the caller what happened. For example, 201 means something was created, 204 means success with no response body, and 404 means it was not found.", language: "JavaScript", code: "app.post(\"{{route}}\", async (request, response) => {\n  const created = await create{{item}}(request.body);\n  response.status(201).json({ success: true, data: created });\n});\n\napp.delete(\"{{route}}/:id\", async (_request, response) => {\n  response.status(204).end();\n});" },
+      { title: "Pagination", explanation: "Pagination splits a long list into smaller pages. A page number and a maximum number of items let the app return a useful chunk instead of everything at once.", language: "JavaScript", code: "app.get(\"{{route}}\", async (request, response) => {\n  const page = Math.max(1, Number(request.query.page) || 1);\n  const limit = Math.min(50, Math.max(1, Number(request.query.limit) || 10));\n  const data = await list{{plural}}({ page, limit });\n  response.json({ data, page, limit });\n});" },
+      { title: "CORS and security boundaries", explanation: "Browsers use CORS rules to decide whether a web page from one address can call a server at another address. Allow only the client sites your app expects.", language: "JavaScript", code: "import cors from \"cors\";\n\napp.use(cors({\n  origin: process.env.CLIENT_ORIGIN,\n  methods: [\"GET\", \"POST\", \"PATCH\", \"DELETE\"],\n}));\napp.use(express.json({ limit: \"32kb\" }));" },
     ],
   },
   {
@@ -407,6 +416,7 @@ const curriculum: TopicCurriculum[] = [
     title: "MERN Stack",
     description: "Connect React, Express, Node, and MongoDB into complete features.",
     modules: [
+      { title: "What MERN means", explanation: "MERN is a way to build a web app using MongoDB to store data, Express and Node.js to run the server, and React to show the interface. Each part has a different job and they communicate through requests and responses.", language: "Architecture", code: "// React interface -> sends an HTTP request\n// Express route -> handles the request in Node.js\n// MongoDB -> stores or returns the data\n// Express response -> sends data back to React" },
       { title: "Plan a full-stack feature", explanation: "A feature crosses clear boundaries: UI state, an HTTP contract, server validation, and persistent data.", language: "Architecture", code: "// Contract: GET {{route}}/:id\n// React asks for a resource by id.\n// Express validates the id and calls a service.\n// Mongoose reads the document from MongoDB.\n// The API returns JSON or a useful error message." },
       { title: "Build a REST resource", explanation: "Consistent resource routes make a feature predictable: collection reads and creates, while item routes read and update one record.", language: "JavaScript", code: "router.get(\"{{route}}\", list{{plural}});\nrouter.post(\"{{route}}\", create{{item}});\nrouter.get(\"{{route}}/:id\", get{{item}});\nrouter.patch(\"{{route}}/:id\", update{{item}});\nrouter.delete(\"{{route}}/:id\", delete{{item}});" },
       { title: "Validate at the API boundary", explanation: "Validate incoming data before persistence, return a 400 response for invalid input, and keep internal details out of client errors.", language: "JavaScript", code: "const create{{item}}Schema = z.object({\n  {{field}}: z.string().trim().min(2).max(120),\n});\n\nconst result = create{{item}}Schema.safeParse(request.body);\nif (!result.success) {\n  return response.status(400).json({ message: result.error.issues[0].message });\n}" },
@@ -435,76 +445,76 @@ const levels = [
 
 const teachingStages = [
   {
-    title: "Understand the idea",
-    objective: "State the concept in your own words and identify when it is useful.",
+    title: "Start with the meaning",
+    objective: "Explain the idea in everyday words and say what problem it helps solve.",
     explanation:
-      "Begin with the definition, then connect it to the example. Ask what problem this idea solves before memorizing syntax.",
+      "Read the definition first. Think about the everyday problem this idea helps with before focusing on the punctuation.",
     challenge:
-      "Explain the concept aloud in one sentence and point to the line that demonstrates it.",
+      "Explain the idea in one sentence and point to the line that shows it.",
   },
   {
-    title: "Read the code",
-    objective: "Identify the inputs, the important operation, and the result.",
+    title: "Follow the example",
+    objective: "Find what goes in, what the code does, and what comes out.",
     explanation:
-      "Read the snippet from top to bottom. Trace each value and notice how the concept changes the program or page.",
+      "Read the code from top to bottom. Follow each value and notice what changes on the page or in the program.",
     challenge:
-      "Annotate the example with the role of each important line, then describe how data moves through it.",
+      "Describe what each important line does and where the information goes.",
   },
   {
-    title: "Predict the result",
-    objective: "Reason about the output before running or viewing the example.",
+    title: "Work out the result",
+    objective: "Guess what the code will show or return before running it.",
     explanation:
-      "Predict what the code will render, return, or store. Making a prediction helps reveal assumptions before you test them.",
+      "Pause before running the code and work out what it should show, return, or save.",
     challenge:
-      "Write down the expected result first, then run the example and compare your prediction.",
+      "Write down your guess, run the example, and compare the result.",
   },
   {
-    title: "Make a safe change",
-    objective: "Adapt one input while preserving the original behavior.",
+    title: "Change one thing",
+    objective: "Change one example value and check what happens.",
     explanation:
-      "Change one value or field at a time. Small edits make cause and effect easier to understand and debug.",
+      "Change one value at a time so it is easy to see what your edit did.",
     challenge:
-      "Replace the sample value with a new one and verify that the output updates as expected.",
+      "Replace the sample value and check that the result changes in the expected way.",
   },
   {
-    title: "Check an edge case",
-    objective: "Recognize a boundary condition and handle it deliberately.",
+    title: "Try an unusual case",
+    objective: "Check what happens when information is empty, missing, or unexpected.",
     explanation:
-      "Real programs receive empty, missing, or unexpected values. Think about the boundary before it becomes a bug.",
+      "People do not always enter the expected information. Consider what your code should do with an empty or unusual value.",
     challenge:
-      "Try an empty or unexpected value and add a clear guard or fallback where the concept allows it.",
+      "Try an empty or unexpected value and add a clear check if the example needs one.",
   },
   {
-    title: "Connect the stack",
-    objective: "Relate this concept to another part of the application.",
+    title: "Connect it to an app",
+    objective: "Name another part of an app that could use this idea.",
     explanation:
-      "Most features combine several ideas. Connect this example to the data, interface, or API layer that would use it.",
+      "Real apps combine page, server, and data code. Think about which other part might use this example.",
     challenge:
-      "Describe what the next layer of a full-stack feature would need from this example.",
+      "Describe what information another part of an app would need from this example.",
   },
   {
-    title: "Debug with evidence",
-    objective: "Use the code and observed behavior to locate a likely mistake.",
+    title: "Find and fix a mistake",
+    objective: "Compare what you expected with what happened and find one likely cause.",
     explanation:
-      "Debugging starts with a clear expectation. Compare the actual result with the prediction and inspect the smallest relevant section.",
+      "When code does not work, compare what you expected with what actually happened. Check the smallest relevant part first.",
     challenge:
-      "Name one likely mistake a beginner could make here and explain how you would confirm it.",
+      "Describe one mistake someone might make and how you would check whether it happened.",
   },
   {
-    title: "Build from memory",
-    objective: "Recreate the core pattern without copying the complete example.",
+    title: "Rebuild the example",
+    objective: "Recreate the main idea without copying every line.",
     explanation:
-      "After understanding a pattern, close the example and rebuild its essential parts. Look back only to check details.",
+      "Try writing the important part yourself. Look back only when you need to check a detail.",
     challenge:
-      "Create a small version of the example from memory, then compare it with the original and correct one difference.",
+      "Write a smaller version from memory, compare it with the note, and fix one difference.",
   },
   {
-    title: "Teach it back",
-    objective: "Summarize the concept and demonstrate it with a new example.",
+    title: "Explain it simply",
+    objective: "Explain the idea and give a new example of when you would use it.",
     explanation:
-      "Teaching is a strong test of understanding. A clear explanation should name the concept, show a useful example, and mention a limitation.",
+      "If you can explain an idea simply and show a new example, you are more likely to remember it.",
     challenge:
-      "Teach this idea to a classmate using a different example and one sentence about when to use it.",
+      "Explain this idea to someone else using a different example and say when it is useful.",
   },
 ] as const;
 
@@ -528,9 +538,14 @@ let lessonNumber = 0;
 const generatedLessons: Lesson[] = concepts.flatMap(
   ({ topic, module, moduleIndex }) => {
     const currentConceptIndex = conceptIndex++;
-    const stageCount =
-      lessonsPerConcept +
-      (currentConceptIndex < conceptsWithExtraLesson ? 1 : 0);
+    const getsExtraStage =
+      Math.floor(
+        ((currentConceptIndex + 1) * conceptsWithExtraLesson) / concepts.length,
+      ) >
+      Math.floor(
+        (currentConceptIndex * conceptsWithExtraLesson) / concepts.length,
+      );
+    const stageCount = lessonsPerConcept + (getsExtraStage ? 1 : 0);
 
     return teachingStages.slice(0, stageCount).map((stage, stageIndex) => {
       const example =
@@ -544,7 +559,7 @@ const generatedLessons: Lesson[] = concepts.flatMap(
         level: levels[Math.min(stageIndex, levels.length - 1)],
         duration: `${8 + stageIndex * 2} min`,
         definition: module.explanation,
-        explanation: `${stage.explanation} In this ${topic.title} example, focus on ${module.title.toLowerCase()}.`,
+        explanation: `This example uses ${example.label} to show ${module.title.toLowerCase()}. ${stage.explanation}`,
         objective: stage.objective,
         challenge: stage.challenge,
         language: module.language,
@@ -558,10 +573,16 @@ const mernTopic = curriculum.find((topic) => topic.id === "mern");
 if (!mernTopic) {
   throw new Error("The MERN curriculum is missing.");
 }
+const capstoneModules = mernTopic.modules.filter(
+  (module) => module.title !== "What MERN means",
+);
+if (capstoneModules.length < capstoneLessonCount) {
+  throw new Error("The MERN curriculum needs more modules for its capstones.");
+}
 const capstoneLessons: Lesson[] = Array.from(
   { length: capstoneLessonCount },
   (_unused, index) => {
-    const module = mernTopic.modules[index];
+    const module = capstoneModules[index];
     const scenario = practiceScenarios[index % practiceScenarios.length];
     const number = generatedLessons.length + index + 1;
     return {

@@ -255,14 +255,15 @@ export function DashboardPage() {
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="text-sm font-semibold text-teal">
-                Learn by building
+                Your stack, explained
               </p>
-              <h2 className="mt-1 text-3xl font-bold">Code lesson library</h2>
+              <h2 className="mt-1 text-3xl font-bold">Developer study notes</h2>
               <p className="mt-2 max-w-2xl text-sm leading-6 text-ink/55">
-                Explore {lessonCount.toLocaleString()} teacher-guided lessons
-                across the web and MERN stack. Every lesson has a clear
-                definition, learning objective, copyable code example, and
-                scaffolded practice.
+                Work through {lessonCount.toLocaleString()} guided notes across
+                HTML, CSS, Tailwind, JavaScript, TypeScript, React, Node.js,
+                Express, MongoDB, Mongoose, and MERN. Each note starts with a
+                plain-language definition, then explains a code example and
+                gives you a short practice prompt.
               </p>
             </div>
             <div className="rounded-2xl bg-white px-4 py-3 text-sm shadow-sm shadow-ink/5">
@@ -286,7 +287,7 @@ export function DashboardPage() {
                   setLessonSearch(event.currentTarget.value);
                   setLessonPage(1);
                 }}
-                placeholder="Search lessons, concepts, or challenges"
+                placeholder="Search notes, concepts, or code"
                 aria-label="Search code lessons"
                 className="w-full rounded-2xl border border-ink/10 bg-white py-3 pl-11 pr-4 outline-none transition focus:border-teal focus:ring-4 focus:ring-teal/10"
               />
@@ -316,9 +317,9 @@ export function DashboardPage() {
           </div>
 
           {selectedCodeLesson ? (
-            <article className="overflow-hidden rounded-3xl border border-ink/5 bg-white shadow-sm shadow-ink/5">
-              <div className="grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
-                <div className="min-w-0 p-6 sm:p-8">
+            <article className="overflow-hidden rounded-3xl border border-ink/10 bg-white shadow-sm shadow-ink/5">
+              <div className="grid min-w-0 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+                <div className="min-w-0 p-5 sm:p-8">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="rounded-full bg-teal/10 px-3 py-1 text-xs font-semibold text-teal">
                       {
@@ -335,35 +336,39 @@ export function DashboardPage() {
                     </span>
                   </div>
                   <p className="mt-5 text-xs font-semibold uppercase tracking-wider text-teal">
-                    Lesson {String(selectedCodeLesson.number).padStart(4, "0")}{" "}
-                    of {lessonCount.toLocaleString()}
+                    Study note {String(selectedCodeLesson.number).padStart(4, "0")}{" "}
+                    / {lessonCount.toLocaleString()}
                   </p>
                   <h3 className="mt-2 text-2xl font-bold">
                     {selectedCodeLesson.title}
                   </h3>
-                  <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-teal">
-                    Definition
-                  </p>
-                  <p className="mt-2 leading-7 text-ink/65">
-                    {selectedCodeLesson.definition}
-                  </p>
-                  <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-teal">
-                    Teacher explanation
-                  </p>
-                  <p className="mt-2 leading-7 text-ink/65">
-                    {selectedCodeLesson.explanation}
-                  </p>
-                  <div className="mt-4 rounded-2xl border border-teal/10 p-4">
+                  <blockquote className="mt-5 rounded-2xl border-l-4 border-teal bg-teal/5 p-4">
                     <p className="text-xs font-semibold uppercase tracking-wider text-teal">
-                      Learning objective
+                      Definition
+                    </p>
+                    <p className="mt-2 leading-7 text-ink/75">
+                      {selectedCodeLesson.definition}
+                    </p>
+                  </blockquote>
+                  <div className="mt-4">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-teal">
+                      Example guide
+                    </p>
+                    <p className="mt-2 leading-7 text-ink/65">
+                      {selectedCodeLesson.explanation}
+                    </p>
+                  </div>
+                  <div className="mt-4 rounded-2xl border border-ink/10 bg-paper/60 p-4">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-teal">
+                      What you’ll learn
                     </p>
                     <p className="mt-2 text-sm leading-6 text-ink/70">
                       {selectedCodeLesson.objective}
                     </p>
                   </div>
-                  <div className="mt-5 rounded-2xl bg-paper p-4">
+                  <div className="mt-4 rounded-2xl bg-paper p-4">
                     <p className="text-xs font-semibold uppercase tracking-wider text-teal">
-                      Try it
+                      Practice this
                     </p>
                     <p className="mt-2 text-sm leading-6 text-ink/70">
                       {selectedCodeLesson.challenge}
@@ -386,7 +391,7 @@ export function DashboardPage() {
                 <div className="min-w-0 bg-ink p-5 text-white sm:p-6">
                   <div className="mb-3 flex items-center justify-between gap-3">
                     <span className="text-xs font-semibold uppercase tracking-wider text-white/55">
-                      {selectedCodeLesson.language}
+                      Code example · {selectedCodeLesson.language}
                     </span>
                     <button
                       type="button"
@@ -445,7 +450,7 @@ export function DashboardPage() {
           {matchingLessons.length > 0 && (
             <div className="mt-5 flex items-center justify-between">
               <p className="text-xs text-ink/45">
-                Showing {(currentLessonPage - 1) * lessonsPerPage + 1}–
+                Showing notes {(currentLessonPage - 1) * lessonsPerPage + 1}–
                 {Math.min(
                   currentLessonPage * lessonsPerPage,
                   matchingLessons.length,
@@ -486,8 +491,8 @@ export function DashboardPage() {
             <p className="text-sm font-semibold text-teal">Watch and learn</p>
             <h2 className="mt-1 text-3xl font-bold">Video tutorials</h2>
           </div>
-          <div className="grid gap-6 lg:grid-cols-[1.4fr_0.8fr]">
-            <div className="overflow-hidden rounded-3xl bg-ink shadow-lg shadow-ink/10">
+          <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,0.8fr)]">
+            <div className="min-w-0 overflow-hidden rounded-3xl bg-ink shadow-lg shadow-ink/10">
               <div className="relative aspect-video bg-ink">
                 {videoId ? (
                   <iframe
@@ -526,7 +531,7 @@ export function DashboardPage() {
               </div>
             </div>
 
-            <div className="rounded-3xl border border-ink/5 bg-white p-5 shadow-sm shadow-ink/5">
+            <div className="min-w-0 rounded-3xl border border-ink/5 bg-white p-5 shadow-sm shadow-ink/5">
               <div className="mb-4 flex items-center justify-between">
                 <h3 className="font-bold">Tutorial library</h3>
                 <CirclePlay size={19} className="text-teal" />
